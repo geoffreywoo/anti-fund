@@ -10,8 +10,13 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lede">
-            We back technical founders at formation and category leaders at
-            growth. Then we put our capital, judgment, and reach to work.
+            AI makes intelligence and capital abundant, while human trust,
+            cultural power, and the ability to marshal attention become scarce.
+          </p>
+          <p className="hero-lede">
+            Founders partner with us early because we’ve built companies
+            ourselves and our brand and community bring customers, tastemakers,
+            and policymakers to our table.
           </p>
         </div>
       </div>

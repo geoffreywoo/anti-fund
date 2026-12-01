@@ -826,6 +826,10 @@ export default function Portfolio() {
               <h2 className="section-heading">
                 Selected investments.
               </h2>
+              <p className="section-lede">
+                We back technical founders at formation and category leaders at
+                growth.
+              </p>
             </div>
 
             <div

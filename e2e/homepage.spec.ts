@@ -42,8 +42,13 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(hero.getByRole("link")).toHaveCount(0);
   await expect(hero.locator("img")).toHaveCount(0);
   await expect(hero).toContainText("Venture & Growth");
-  await expect(hero).toContainText("technical founders at formation");
-  await expect(hero).toContainText("category leaders at growth");
+  await expect(hero.locator(".hero-lede")).toHaveText([
+    "AI makes intelligence and capital abundant, while human trust, cultural power, and the ability to marshal attention become scarce.",
+    "Founders partner with us early because we’ve built companies ourselves and our brand and community bring customers, tastemakers, and policymakers to our table.",
+  ]);
+  await expect(page.locator("#portfolio .section-lede")).toHaveText(
+    "We back technical founders at formation and category leaders at growth.",
+  );
   const contactLink = primaryNav.getByRole("link", { name: "Contact", exact: true });
   await contactLink.click();
   await expect(page).toHaveURL(/#contact$/);
