@@ -105,6 +105,10 @@
   text-wrap: pretty;
 }
 
+.hero-lede + .hero-lede {
+  margin-top: 0.8em;
+}
+
 @media (min-width: 640px) {
   :root {
     --page-gutter: 24px;
