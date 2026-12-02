@@ -28,6 +28,7 @@ test("the agent reader displays and copies the public Markdown file", async ({
   expect(await page.locator("main pre").textContent()).toBe(markdown);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy markdown" }).click();
+  await expect(page.getByRole("status")).toHaveText("Copied.");
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(markdown);
   await page.getByRole("link", { name: "Open /llms.txt" }).click();
   await expect(page).toHaveURL(/\/llms\.txt$/);

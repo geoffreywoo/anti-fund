@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function AgentReader({ markdown }: { markdown: string }) {
   const [feedback, setFeedback] = useState("");
+  const [canCopy, setCanCopy] = useState(false);
+
+  useEffect(() => {
+    setCanCopy(true);
+  }, []);
 
   async function copyMarkdown() {
     try {
@@ -17,7 +22,7 @@ export default function AgentReader({ markdown }: { markdown: string }) {
   return (
     <>
       <div className="agent-toolbar">
-        <button type="button" className="agent-copy" onClick={copyMarkdown}>
+        <button type="button" className="agent-copy" disabled={!canCopy} onClick={copyMarkdown}>
           Copy markdown
         </button>
         <a href="/llms.txt">Open /llms.txt</a>
