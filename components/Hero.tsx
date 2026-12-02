@@ -1,3 +1,5 @@
+import { founderIntroduction, investmentThesis } from "@/content/positioning";
+
 export default function Hero() {
   return (
     <section id="top" className="hero-section">
@@ -10,13 +12,10 @@ export default function Hero() {
           </h1>
 
           <p className="hero-lede">
-            AI makes intelligence and capital abundant, while human trust,
-            cultural power, and the ability to marshal attention become scarce.
+            {investmentThesis}
           </p>
           <p className="hero-lede">
-            Founders partner with us early because we’ve built companies
-            ourselves and our brand and community bring customers, tastemakers,
-            and policymakers to our table.
+            {founderIntroduction}
           </p>
         </div>
       </div>

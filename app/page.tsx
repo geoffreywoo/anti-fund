@@ -7,7 +7,10 @@ import Media from "@/components/Media";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "https://antifund.com" },
+  alternates: {
+    canonical: "https://antifund.com",
+    types: { "text/markdown": "/llms.txt" },
+  },
 };
 
 export default function Home() {
