@@ -8,11 +8,7 @@ import { team } from "@/components/Team";
 import { faqItems } from "@/content/faq";
 import { openRoles } from "@/content/jobs";
 import { manifestoPublished } from "@/content/manifesto";
-import {
-  founderIntroduction,
-  investmentMandate,
-  investmentThesis,
-} from "@/content/positioning";
+import { introductionParagraphs, investmentMandate } from "@/content/positioning";
 
 const site = "https://antifund.com";
 
@@ -50,9 +46,7 @@ export const agentProfile = `# Anti Fund
 
 Capital is a commodity. Attention is not.
 
-${investmentThesis}
-
-${founderIntroduction}
+${introductionParagraphs.join("\n\n")}
 
 ## Investment approach
 

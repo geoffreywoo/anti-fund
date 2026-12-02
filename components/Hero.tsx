@@ -1,4 +1,4 @@
-import { founderIntroduction, investmentThesis } from "@/content/positioning";
+import { introductionParagraphs } from "@/content/positioning";
 
 export default function Hero() {
   return (
@@ -11,12 +11,9 @@ export default function Hero() {
             <span className="block">Attention is not.</span>
           </h1>
 
-          <p className="hero-lede">
-            {investmentThesis}
-          </p>
-          <p className="hero-lede">
-            {founderIntroduction}
-          </p>
+          {introductionParagraphs.map((paragraph) => (
+            <p className="hero-lede" key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </div>
     </section>
