@@ -27,7 +27,7 @@ function ExternalLink({
   );
 }
 
-const team: TeamMember[] = [
+export const team: TeamMember[] = [
   {
     name: "Geoff Woo",
     title: "Co-founder & Managing Partner",

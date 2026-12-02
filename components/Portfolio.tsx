@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { investmentMandate } from "@/content/positioning";
 
-type Company = {
+export type Company = {
   name: string;
   logoSrc?: string;
   url: string;
@@ -600,7 +601,7 @@ function formatSeriesLabel(letters: string[]) {
   }`;
 }
 
-function formatStageLabel(stage: string) {
+export function formatStageLabel(stage: string) {
   if (stage === "IPO / xAI Series D / Merged into SpaceX") {
     return "xAI Series D \u00B7 SpaceX merger \u00B7 IPO";
   }
@@ -676,11 +677,11 @@ const featuredCompanyNames = [
   "ElevenLabs",
 ];
 const featuredCompanySet = new Set(featuredCompanyNames);
-const featuredCompanies = featuredCompanyNames
+export const featuredCompanies = featuredCompanyNames
   .map((name) => companyByName.get(name))
   .filter((company): company is Company => Boolean(company));
 
-const portfolioGroups = portfolioGroupSpecs.map((group) => ({
+export const portfolioGroups = portfolioGroupSpecs.map((group) => ({
   ...group,
   key: toDataKey(group.title),
   companies: sortCompanies(
@@ -827,8 +828,7 @@ export default function Portfolio() {
                 Selected investments.
               </h2>
               <p className="section-lede">
-                We back technical founders at formation and category leaders at
-                growth.
+                {investmentMandate}
               </p>
             </div>
 

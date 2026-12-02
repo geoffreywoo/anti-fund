@@ -23,6 +23,7 @@ export default function Nav() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const isHome = pathname === "/";
+  const isAgent = pathname === "/agent";
   const homeHref = isHome ? "#top" : "/";
 
   useEffect(() => {
@@ -198,9 +199,9 @@ export default function Nav() {
   return (
     <>
       <header className="site-header fixed inset-x-0 top-0 z-[var(--z-nav)] border-b border-line/70 bg-paper/90 backdrop-blur-sm">
-        <div className="header-inner flex items-center justify-between py-3 md:py-4">
+        <div className="header-inner flex items-center justify-between gap-1.5 py-3 md:py-4">
           <a href={homeHref} className="min-w-0 text-ink transition-colors hover:text-ink-soft">
-            <Wordmark className="block text-[1.65rem] sm:text-[1.9rem]" />
+            <Wordmark className="block whitespace-nowrap text-[1.65rem] max-[359px]:text-[1.35rem] sm:text-[1.9rem]" />
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-6">
@@ -229,6 +230,11 @@ export default function Nav() {
                 </a>
               );
             })}
+          </nav>
+
+          <nav aria-label="Site view" className="site-view-switch">
+            <a href="/" aria-current={isAgent ? undefined : isHome ? "page" : "true"}>Human</a>
+            <a href="/agent" aria-current={isAgent ? "page" : undefined}>Agent</a>
           </nav>
 
           <button
