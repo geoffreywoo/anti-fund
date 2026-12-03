@@ -1,3 +1,5 @@
+import { pensiveReference } from "@/content/approach";
+
 type Testimonial = {
   quote: string;
   name: string;
@@ -30,13 +32,8 @@ const founderTestimonials: Testimonial[] = [
     profileUrl: "https://www.linkedin.com/in/robskillington/",
   },
   {
-    quote:
-      "Geoff and Steve are one of the best partners to have as a founder. They are incredibly well connected - Geoff introduced us to Karim from Ramp who became our investor. Steve is always responsive, pushing us to think in unconventional angles. I would highly recommend Anti Fund to any exceptional founders.",
-    name: "Yoon Yang",
-    role: "CEO & Co-founder,",
-    companyName: "Pensive",
-    companyUrl: "https://www.pensive.com/",
-    profileUrl: "https://www.linkedin.com/in/yoonseok-yang/",
+    ...pensiveReference,
+    quote: `Geoff and Steve are one of the best partners to have as a founder. They are incredibly well connected - ${pensiveReference.quote} Steve is always responsive, pushing us to think in unconventional angles. I would highly recommend Anti Fund to any exceptional founders.`,
   },
   {
     quote:
@@ -49,9 +46,15 @@ const founderTestimonials: Testimonial[] = [
   },
 ];
 
-function TestimonialFigure({ testimonial }: { testimonial: Testimonial }) {
+export function TestimonialFigure({
+  testimonial,
+  className = "py-5",
+}: {
+  testimonial: Testimonial;
+  className?: string;
+}) {
   return (
-    <figure className="py-5">
+    <figure className={className}>
       <blockquote className="max-w-[72ch] text-base leading-relaxed text-ink">
         &ldquo;{testimonial.quote}&rdquo;
       </blockquote>

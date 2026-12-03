@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Testimonials from "@/components/Testimonials";
+import Testimonials, { TestimonialFigure } from "@/components/Testimonials";
+import { pensiveReference, phoneIntroduction, phoneQuestion } from "@/content/approach";
 
 const capabilities = [
   {
@@ -24,11 +25,12 @@ export default function Edge() {
           <h2 className="paper-label">Investment approach</h2>
           <div className="section-body">
             <div>
-              <p className="max-w-[65ch] text-base leading-[1.65] text-ink-soft">
-                We study the technology, pressure-test the market, and back founders
-                with a view the crowd has missed. Then we help them reach the people
-                who matter.
-              </p>
+              <h3 className="axiom-quote" style={{ maxWidth: "30ch" }}>{phoneQuestion}</h3>
+              <p className="section-lede">{phoneIntroduction}</p>
+              <TestimonialFigure
+                testimonial={pensiveReference}
+                className="mt-[1.3rem] border-l-2 border-line-strong pl-4"
+              />
             </div>
             <div className="grid gap-6 md:grid-cols-3 md:gap-8">
               {capabilities.map((capability) => (
