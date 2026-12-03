@@ -5,6 +5,11 @@ export const faqItems = [
       "Our venture strategy backs technical founders at pre-seed and seed. Our growth and opportunities strategy makes concentrated growth and pre-IPO investments. The current focus is AI, robotics, defense, energy, semiconductors, manufacturing, frontier infrastructure, and selective software and consumer technology.",
   },
   {
+    question: "What do you look for in a founder?",
+    answer:
+      "We want to understand what you see that other people are missing and why you can’t leave it alone. We look for exceptional intelligence, almost unreasonable ambition, and the kind of character that makes us want to be in business with you for a decade.",
+  },
+  {
     question: "What should founders send?",
     answer:
       "Tell us what you’re building, why it matters, and what you see that others don’t. Send a deck or product link to",

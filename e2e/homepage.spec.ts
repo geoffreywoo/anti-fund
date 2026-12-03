@@ -124,9 +124,19 @@ test("homepage leads with investments and keeps supporting content accessible", 
   await expect(page.locator("#top + #portfolio")).toHaveCount(1);
   await expect(page.locator("main footer")).toHaveCount(0);
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
-  await expect(page.locator("#edge article")).toHaveCount(3);
-  await expect(page.locator("#edge").getByRole("heading", { name: "Investment approach", level: 2, exact: true })).toBeVisible();
-  await expect(page.locator("#edge #proof")).toHaveCount(1);
+  const approach = page.locator("#edge");
+  await expect(approach.locator("article")).toHaveCount(3);
+  await expect(approach.getByRole("heading", { name: "Investment approach", level: 2, exact: true })).toBeVisible();
+  await expect(approach.getByRole("heading", { name: "Who’s the one person you need on the phone right now?", exact: true })).toBeVisible();
+  await expect(approach.getByText(
+    "It’s one of the first questions we ask when we invest. Maybe it’s the buyer for your first pilot. Maybe it’s the engineer you’ve been trying to hire. Give us a name. We’ll make the call.",
+    { exact: true },
+  )).toBeVisible();
+  const featuredReference = approach.locator("figure:visible").filter({ hasText: "Geoff introduced us to Karim from Ramp who became our investor." });
+  await expect(featuredReference.locator("blockquote")).toHaveText("“Geoff introduced us to Karim from Ramp who became our investor.”");
+  await expect(featuredReference.locator("figcaption")).toContainText("Yoon Yang");
+  await expect(featuredReference.locator("figcaption")).toContainText("Pensive");
+  await expect(approach.locator("#proof")).toHaveCount(1);
 
   const thesis = page.locator("#thesis");
   await expect(thesis.locator("[data-home-manifesto-excerpt]")).toHaveText(
@@ -611,7 +621,7 @@ test("faq disclosure and keyboard navigation work", async ({ page }) => {
   const investorButton = faq.getByRole("button", {
     name: "How can I invest in the fund?",
   });
-  const investorPanel = faq.locator("#faq-panel-5");
+  const investorPanel = faq.locator(`[id="${await investorButton.getAttribute("aria-controls")}"]`);
   await expect(investorButton).toHaveAttribute("aria-expanded", "false");
   await expect(investorPanel).toHaveAttribute("aria-hidden", "true");
   await investorButton.click();
@@ -628,7 +638,19 @@ test("faq disclosure and keyboard navigation work", async ({ page }) => {
   const buttons = faq.getByRole("button");
   await buttons.nth(0).focus();
   await page.keyboard.press("ArrowDown");
-  await expect(buttons.nth(1)).toBeFocused();
+  const founderQuestion = "What do you look for in a founder?";
+  const founderButton = faq.getByRole("button", { name: founderQuestion, exact: true });
+  await expect(founderButton).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(founderButton).toHaveAttribute("aria-expanded", "true");
+  const founderPanel = faq.getByRole("region", { name: founderQuestion, exact: true });
+  await expect(founderPanel).toBeVisible();
+  await expect(founderPanel).toContainText(
+    "We want to understand what you see that other people are missing and why you can’t leave it alone.",
+  );
+  await expect(founderPanel).toContainText(
+    "We look for exceptional intelligence, almost unreasonable ambition, and the kind of character that makes us want to be in business with you for a decade.",
+  );
   await faqSummary.focus();
   await page.keyboard.press("Space");
   await expect(faq).not.toHaveAttribute("open", "");

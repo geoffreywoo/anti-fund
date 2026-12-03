@@ -14,6 +14,12 @@ test("the agent reader displays and copies the public Markdown file", async ({
   for (const paragraph of await page.locator("#top .hero-lede").allInnerTexts()) {
     expect(markdown).toContain(paragraph);
   }
+  const founderQuestion = "What do you look for in a founder?";
+  const faq = page.locator("#faq");
+  await faq.locator("summary").click();
+  await faq.getByRole("button", { name: founderQuestion, exact: true }).click();
+  const answer = await faq.getByRole("region", { name: founderQuestion, exact: true }).innerText();
+  expect(markdown).toContain(`### ${founderQuestion}\n\n${answer}`);
   for (const link of await page.locator("[data-company] a:has([data-portfolio-logo])").all()) {
     expect(markdown).toContain(`[${await link.textContent()}](${await link.getAttribute("href")})`);
   }

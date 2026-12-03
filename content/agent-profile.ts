@@ -5,6 +5,7 @@ import {
   portfolioGroups,
 } from "@/components/Portfolio";
 import { team } from "@/components/Team";
+import { pensiveReference, phoneIntroduction, phoneQuestion } from "@/content/approach";
 import { faqItems } from "@/content/faq";
 import { openRoles } from "@/content/jobs";
 import { manifestoPublished } from "@/content/manifesto";
@@ -49,6 +50,14 @@ Capital is a commodity. Attention is not.
 ${introductionParagraphs.join("\n\n")}
 
 ## Investment approach
+
+### ${phoneQuestion}
+
+${phoneIntroduction}
+
+> “${pensiveReference.quote}”
+>
+> — [${pensiveReference.name}](${pensiveReference.profileUrl}), ${pensiveReference.role} [${pensiveReference.companyName}](${pensiveReference.companyUrl})
 
 - [Investment approach](${site}/#edge) — Product judgment, customer introductions, distribution, financing and hiring.
 - [Founder references](${site}/#proof) — Founders describe their work with Anti Fund and its partners.
