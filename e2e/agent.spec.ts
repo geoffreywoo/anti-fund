@@ -58,7 +58,7 @@ test("mobile visitors can switch views and read the profile without JavaScript",
     const view = page.getByRole("navigation", { name: "Site view" });
     await view.getByRole("link", { name: "Agent" }).click();
     await expect(page.locator("main pre")).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await view.getByRole("link", { name: "Human" }).click();
     await expect(page.locator("#top h1")).toBeVisible();
   } finally {
