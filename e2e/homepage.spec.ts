@@ -5,6 +5,7 @@ import {
   manifestoParagraphs,
   manifestoPublished,
 } from "../content/manifesto";
+import { phoneIntroduction } from "../content/approach";
 import { introductionParagraphs } from "../content/positioning";
 
 test("founders and LPs can reach relevant content and contact paths", async ({
@@ -146,7 +147,7 @@ test("homepage leads with investments and keeps supporting content accessible", 
   await expect(approach.getByRole("heading", { name: "Investment approach", level: 2, exact: true })).toBeVisible();
   await expect(approach.getByRole("heading", { name: "Who’s the one person you need on the phone right now?", exact: true })).toBeVisible();
   await expect(approach.getByText(
-    "It’s one of the first questions we ask when we invest. Maybe it’s the buyer for your first pilot. Maybe it’s the engineer you’ve been trying to hire. Give us a name. We’ll make the call.",
+    phoneIntroduction,
     { exact: true },
   )).toBeVisible();
   await expect(approach.getByRole("link", { name: /Give us a name/ })).toHaveAttribute(
