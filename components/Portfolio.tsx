@@ -8,6 +8,7 @@ export type Company = {
   description: string;
   stage: string;
   partnered: string;
+  attributionNote?: string;
   ticker?: {
     label: string;
     url: string;
@@ -30,6 +31,7 @@ const softwareCompanies: Company[] = [
     description: "Corporate cards and finance automation.",
     stage: "Seed* / Series B* / Series D",
     partnered: "2019",
+    attributionNote: "Geoff Woo personal: Seed & Series B (2019) · Anti Fund: Series D",
   },
   {
     name: "Whop",
@@ -45,6 +47,7 @@ const softwareCompanies: Company[] = [
     description: "Cloud observability platform; acquired by Palo Alto Networks for $3.35B.",
     stage: "Seed / Exit",
     partnered: "2019",
+    attributionNote: "Personal investment by Geoff Woo",
     personal: true,
   },
   {
@@ -232,7 +235,7 @@ const softwareCompanies: Company[] = [
   },
   {
     name: "Entropy",
-    url: "https://x.com/entropyio?s=11",
+    url: "https://x.com/entropyio",
     description:
       "Perpetual futures for private-market and other hard-to-access assets.",
     stage: "Seed",
@@ -432,6 +435,7 @@ const consumerCompanies: Company[] = [
     description: "Temperature-controlled sleep systems.",
     stage: "Seed",
     partnered: "2021",
+    attributionNote: "Personal investment by Geoff Woo",
     personal: true,
   },
 ];
@@ -658,8 +662,16 @@ function sortCompanies(companies: Company[]) {
   });
 }
 
+const allCompanies = [...softwareCompanies, ...consumerCompanies];
+
+export const portfolioStats = {
+  total: allCompanies.length,
+  acquired: allCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
+  ipo: allCompanies.filter((company) => /\bipo\b/i.test(company.stage)).length,
+};
+
 const companyByName = new Map(
-  [...softwareCompanies, ...consumerCompanies].map((company) => [company.name, company]),
+  allCompanies.map((company) => [company.name, company]),
 );
 
 const featuredCompanyNames = [
@@ -791,6 +803,14 @@ function CompanyRow({ company }: { company: Company }) {
           <span aria-hidden="true">{"\u00B7"}</span>
           <StageLabel stage={company.stage} />
         </div>
+        {company.attributionNote ? (
+          <p
+            data-attribution-note
+            className="mt-1 font-mono text-[11px] leading-[1.45] text-ink-muted"
+          >
+            {company.attributionNote}
+          </p>
+        ) : null}
       </div>
     </div>
   );
@@ -830,6 +850,12 @@ export default function Portfolio() {
               <p className="section-lede">
                 {investmentMandate}
               </p>
+              <p
+                data-portfolio-summary
+                className="mt-2 font-mono text-xs leading-[1.5] text-ink-muted"
+              >
+                {portfolioStats.total} selected investments · {portfolioStats.acquired} acquisitions · {portfolioStats.ipo} IPO
+              </p>
             </div>
 
             <div
@@ -846,10 +872,10 @@ export default function Portfolio() {
                 ))}
               </div>
 
-              <details data-portfolio-disclosure className="group border-b border-line">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 pb-5 font-body text-base font-medium text-ink [&::-webkit-details-marker]:hidden">
+              <details data-portfolio-disclosure className="editorial-disclosure border-b border-line">
+                <summary>
                   <span>More selected investments</span>
-                  <span aria-hidden="true" className="font-mono text-xl font-normal group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="editorial-disclosure-icon">+</span>
                 </summary>
                 <div data-remaining-investments className="space-y-7 border-t border-line py-6 sm:space-y-9 sm:py-8">
                   {portfolioGroups.map((group) => (
@@ -863,7 +889,7 @@ export default function Portfolio() {
               </details>
 
               <p className="font-mono text-xs leading-[1.5] text-ink-muted">
-                * Personal investment
+                * Personal investment by Geoff Woo.
               </p>
             </div>
           </div>

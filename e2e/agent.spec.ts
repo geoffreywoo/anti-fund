@@ -26,6 +26,12 @@ test("the agent reader displays and copies the public Markdown file", async ({
   const ramp = markdown.split("\n").find((line) => line.startsWith("- [Ramp]"));
   expect(ramp).toMatch(/Seed \(personal investment\).*Series B \(personal investment\).*Series D/);
   expect(ramp).not.toContain("Series D (personal investment)");
+  expect(markdown).toContain("## Firm snapshot");
+  expect(markdown).toContain("## Anti Fund Manifesto");
+  expect(markdown).toContain("## Field notes & conversations");
+  expect(markdown).toContain("Eric Glyman");
+  expect(markdown).toContain("Gianluca Bencomo");
+  expect(markdown).toContain("technical underwriting");
   const view = page.getByRole("navigation", { name: "Site view" });
   await expect(view.getByRole("link", { name: "Human" })).toHaveAttribute("aria-current", "page");
   await view.getByRole("link", { name: "Agent" }).click();
@@ -52,7 +58,7 @@ test("mobile visitors can switch views and read the profile without JavaScript",
     const view = page.getByRole("navigation", { name: "Site view" });
     await view.getByRole("link", { name: "Agent" }).click();
     await expect(page.locator("main pre")).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await view.getByRole("link", { name: "Human" }).click();
     await expect(page.locator("#top h1")).toBeVisible();
   } finally {

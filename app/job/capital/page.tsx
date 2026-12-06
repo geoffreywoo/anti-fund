@@ -118,7 +118,7 @@ export default function CapitalJobPage() {
               <div>
                 <h2 id="ambition-title" className="section-heading">Build the capital base for an enduring investment firm.</h2>
                 <div className="mt-5 max-w-[65ch] space-y-4 text-base leading-relaxed text-ink-soft">
-                  <p>Anti Fund’s ambition is to become a $100B+ asset manager for a new generation. Getting there requires exceptional investments, durable relationships, and capital partners who understand what we are building.</p>
+                  <p>Anti Fund’s ambition is to compound into a $100B+ asset manager for a new generation—built through concentrated conviction and enduring returns, not asset gathering. Getting there requires exceptional investments, durable relationships, and capital partners who understand what we are building.</p>
                   <p>We are hiring a dedicated investor relations and capital formation professional to work closely with our partners to accelerate fundraising, deepen our institutional relationships, and help build the firm.</p>
                   <p>Your primary responsibility is to turn investor interest into long-term capital partnerships. You will also contribute to portfolio management, connecting our underlying investments to portfolio construction, performance, and how we communicate with LPs.</p>
                   <p>We want someone who understands how institutional allocators think because they have done the work themselves. Someone who can evaluate a manager, articulate an investment case, and earn the trust of sophisticated capital partners.</p>

@@ -22,7 +22,10 @@ export default function Footer() {
               <div id="help" aria-labelledby="founders-title">
                 <h3 id="founders-title" className="text-lg font-medium text-ink">For founders</h3>
                 <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-ink-soft">
-                  Tell us what you&apos;re building, why it matters, and what you see that others don&apos;t. Send a deck or product link.
+                  Tell us what you&apos;re building, what you see that others don&apos;t, and the one person you need on the phone. Send a deck or product link.
+                </p>
+                <p className="mt-2 font-mono text-xs text-ink-muted">
+                  Checks: $250K–$50M+ · Lead or participate
                 </p>
                 <a href="mailto:founders@antifund.com" aria-label="Founder correspondence: founders@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   founders@antifund.com
@@ -40,13 +43,19 @@ export default function Footer() {
                     <dd className="text-ink-soft">Growth &amp; pre-IPO. Concentrated positions in category leaders.</dd>
                   </div>
                 </dl>
+                <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-ink-soft">
+                  Concentrated conviction across formation and growth ($250K–$50M+ checks). Institutional allocators and aligned family offices can reach our capital formation team directly.
+                </p>
                 <a href="mailto:ir@antifund.com" aria-label="Limited partner correspondence: ir@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   ir@antifund.com
                 </a>
               </div>
             </div>
-            <details id="faq" className="disclosure mt-7 border-t border-line">
-              <summary>Common questions</summary>
+            <details id="faq" className="editorial-disclosure mt-7 border-t border-line">
+              <summary>
+                <span>Common questions</span>
+                <span aria-hidden="true" className="editorial-disclosure-icon">+</span>
+              </summary>
               <FAQ />
             </details>
           </div>

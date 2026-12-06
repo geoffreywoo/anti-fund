@@ -25,7 +25,7 @@ const sections = [
     title: "No Offer, Solicitation, or Advice",
     body: [
       "Nothing on this website constitutes an offer to sell, or a solicitation of an offer to buy, any security, fund interest, or other financial instrument. Nothing on this website is intended to provide investment, legal, tax, accounting, or other professional advice, and nothing here should be used as the basis for any investment decision.",
-      "Any offer relating to an Anti Fund-sponsored investment vehicle will be made only through definitive offering documents, and only to persons who satisfy applicable legal and eligibility requirements. This website is not directed to prospective investors in any Anti Fund fund or vehicle.",
+      "Any offer relating to an Anti Fund-sponsored investment vehicle will be made only through definitive offering documents, and only to persons who satisfy applicable legal and eligibility requirements. General inquiries sent to ir@antifund.com are informational only and do not constitute an offer, solicitation, or commitment with respect to any Anti Fund fund or vehicle.",
     ],
   },
   {
@@ -33,6 +33,7 @@ const sections = [
     body: [
       "Any portfolio companies, founder quotes, case references, or other examples appearing on this website are illustrative only. They do not represent all investments made by Anti Fund vehicles, and no inference should be made that any referenced investment or company was or will be profitable.",
       "Past performance is not indicative of future results. Any statements regarding future events, outcomes, or market conditions reflect views as of the date made, are subject to change without notice, and may not prove to be accurate.",
+      "Certain listed companies reflect personal pre-fund investments or entities founded, chaired, or advised by Anti Fund partners, as noted on this website. Quoted founders are executives of portfolio companies or companies backed personally by partners; no cash compensation was paid for these statements, though ongoing business and investor relationships create inherent alignment.",
     ],
   },
   {
@@ -98,13 +99,13 @@ export default function LegalPage() {
     <>
       <main id="main-content" tabIndex={-1} className="overflow-x-hidden pt-28 md:pt-36">
         <section className="px-6 pb-16 md:px-10 lg:px-14">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-[66rem]">
             <div className="border-y border-line py-10 md:py-14">
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_260px]">
                 <div>
                   <p className="paper-label mb-8">Anti Fund legal / effective March 31, 2026</p>
                   <h1 className="max-w-4xl font-display text-5xl leading-[0.98] tracking-normal text-ink md:text-7xl lg:text-[5.5rem]">
-                    Legal terms for a public-facing fund website.
+                    Terms of use and legal notices.
                   </h1>
                   <p className="mt-6 max-w-3xl text-xl leading-8 text-ink-soft md:text-2xl">
                     This page governs use of the Anti Fund website and explains

@@ -272,6 +272,7 @@ body {
 
 @media (max-width: 767px) {
   .site-view-switch { margin-left: auto; }
+  .site-view-switch a { min-height: 44px; }
 }
 
 .agent-reader {
@@ -472,19 +473,54 @@ footer > .max-w-6xl {
   max-width: 66rem;
 }
 
-.disclosure > summary {
-  width: fit-content;
-  min-height: 44px;
-  padding-block: 12px;
+.editorial-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding-block: 14px;
+  list-style: none;
   cursor: pointer;
   color: var(--color-ink);
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
-  font-size: 12px;
-  line-height: 1.65;
+  font-family: var(--font-plex-sans), Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color 0.2s ease;
 }
 
-.disclosure > summary:hover {
-  color: var(--color-accent-quiet);
+.editorial-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.editorial-disclosure > summary:hover {
+  color: var(--color-accent);
+}
+
+.editorial-disclosure-icon {
+  flex-shrink: 0;
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ink-muted);
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.editorial-disclosure[open] > summary .editorial-disclosure-icon {
+  transform: rotate(45deg);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-disclosure > summary,
+  .editorial-disclosure-icon {
+    transition: none !important;
+  }
 }
 
 #thesis, #manifesto {
