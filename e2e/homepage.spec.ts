@@ -65,8 +65,8 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(primaryNav.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("aria-current", "location");
   await expect(page.locator('#help a[href="mailto:founders@antifund.com"]')).toBeVisible();
   await expect(page.locator("#help")).toContainText("Send a deck or product link.");
-  await expect(page.locator("#help")).toContainText("$250K–$30M+");
-  await expect(investors).toContainText("$250K–$30M+");
+  await expect(page.locator("#help")).toContainText("$250K–$50M+");
+  await expect(investors).toContainText("$250K–$50M+");
 
   const manifestoLink = primaryNav.getByRole("link", { name: "Manifesto" });
   await expect(manifestoLink).toHaveAttribute("href", "/manifesto");

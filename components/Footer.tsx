@@ -25,7 +25,7 @@ export default function Footer() {
                   Tell us what you&apos;re building, what you see that others don&apos;t, and the one person you need on the phone. Send a deck or product link.
                 </p>
                 <p className="mt-2 font-mono text-xs text-ink-muted">
-                  Checks: $250K–$30M+ · Lead or participate
+                  Checks: $250K–$50M+ · Lead or participate
                 </p>
                 <a href="mailto:founders@antifund.com" aria-label="Founder correspondence: founders@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   founders@antifund.com
@@ -44,7 +44,7 @@ export default function Footer() {
                   </div>
                 </dl>
                 <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-ink-soft">
-                  Concentrated conviction across formation and growth ($250K–$30M+ checks). Institutional allocators and aligned family offices can reach our capital formation team directly.
+                  Concentrated conviction across formation and growth ($250K–$50M+ checks). Institutional allocators and aligned family offices can reach our capital formation team directly.
                 </p>
                 <a href="mailto:ir@antifund.com" aria-label="Limited partner correspondence: ir@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   ir@antifund.com

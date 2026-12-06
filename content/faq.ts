@@ -28,7 +28,7 @@ export const faqItems = [
   {
     question: "What's your check size?",
     answer:
-      "We invest between $250K-$30M+. We are comfortable both leading and participating.",
+      "We invest between $250K–$50M+. We are comfortable both leading and participating.",
   },
   {
     question: "How can I invest in the fund?",

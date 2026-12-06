@@ -76,7 +76,7 @@ ${introductionParagraphs.join("\n\n")}
 
 - **Mandate:** ${investmentMandate}
 - **Strategies:** Venture (pre-seed & seed technical founders at formation) · Growth & opportunities (concentrated growth & pre-IPO category leaders)
-- **Check size:** $250K–$30M+ (lead or participate)
+- **Check size:** $250K–$50M+ (lead or participate)
 - **Portfolio breadth:** ${portfolioStats.total} selected investments · ${portfolioStats.acquired} acquisitions · ${portfolioStats.ipo} IPO
 - **Founder inquiries:** [founders@antifund.com](mailto:founders@antifund.com)
 - **Limited partner inquiries:** [ir@antifund.com](mailto:ir@antifund.com)
