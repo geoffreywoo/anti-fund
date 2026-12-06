@@ -83,7 +83,7 @@ export default function Media() {
             <h2 className="section-heading">On the ground.</h2>
 
             <div data-featured-field-story className="space-y-6 sm:space-y-8">
-              {featuredFieldStories.slice(0, 2).map((item) => (
+              {featuredFieldStories.slice(0, 3).map((item) => (
                 <FieldStory key={item.href} item={item} />
               ))}
             </div>
@@ -103,7 +103,7 @@ export default function Media() {
                 <span aria-hidden="true" className="editorial-disclosure-icon">+</span>
               </summary>
               <div className="space-y-6 border-t border-line py-6 sm:space-y-8">
-                {featuredFieldStories.slice(2).map((item) => (
+                {featuredFieldStories.slice(3).map((item) => (
                   <FieldStory key={item.href} item={item} />
                 ))}
 

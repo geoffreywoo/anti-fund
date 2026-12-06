@@ -541,7 +541,7 @@ test("typography pairs readable sans body copy with serif identity and mono meta
   await expect(page.locator('link[href*="fonts.googleapis.com"], link[href*="fonts.gstatic.com"]')).toHaveCount(0);
 });
 
-test("two field stories lead to the complete media archive through a disclosure", async ({
+test("three field stories lead to the complete media archive through a disclosure", async ({
   page,
 }) => {
   await page.goto("/");
@@ -549,7 +549,7 @@ test("two field stories lead to the complete media archive through a disclosure"
   const media = page.locator("#media");
   await media.scrollIntoViewIfNeeded();
   await expect(media.getByRole("heading", { level: 2 })).toBeVisible();
-  await expect(media.locator("article:visible")).toHaveCount(2);
+  await expect(media.locator("article:visible")).toHaveCount(3);
   await expect(
     media.getByAltText("Geoff Woo, Palmer Luckey, and Jake Paul at Anduril."),
   ).toBeVisible();
@@ -557,14 +557,14 @@ test("two field stories lead to the complete media archive through a disclosure"
     media.getByAltText("Official thumbnail for Jake Paul's General Matter visit, showing Jake with a radiation detector."),
   ).toBeVisible();
   await expect(
+    media.getByAltText("Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail."),
+  ).toBeVisible();
+  await expect(
     media.getByRole("link", { name: "Jake Paul & Geoff Woo on The a16z Show", exact: true }),
   ).toBeVisible();
   await expect(
     media.getByRole("link", { name: "20VC: Jake Paul & Geoff Woo on attention as an investing edge", exact: true }),
   ).toBeVisible();
-  await expect(
-    media.getByAltText("Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail."),
-  ).toBeHidden();
   await expect(
     media.getByAltText("Jake Paul and Geoff Woo visit hardware startups in El Segundo."),
   ).toBeHidden();
@@ -640,7 +640,7 @@ test("two field stories lead to the complete media archive through a disclosure"
   await archiveSummary.focus();
   await page.keyboard.press("Space");
   await expect(archive).not.toHaveAttribute("open", "");
-  await expect(media.locator("article:visible")).toHaveCount(2);
+  await expect(media.locator("article:visible")).toHaveCount(3);
 });
 
 test("faq disclosure and keyboard navigation work", async ({ page }) => {
