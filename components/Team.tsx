@@ -5,6 +5,7 @@ type TeamMember = {
   name: string;
   title: string;
   profileUrl?: string;
+  bioText: string;
   bio: ReactNode;
 };
 
@@ -32,6 +33,8 @@ export const team: TeamMember[] = [
     name: "Geoff Woo",
     title: "Co-founder & Managing Partner",
     profileUrl: "https://geoffreywoo.com",
+    bioText:
+      "Geoff Woo is a Stanford Computer Science graduate, entrepreneur, and computer scientist. His first company, Glassmap (YC S11), was acquired by Groupon. He is a co-inventor and co-author of numerous US patents and peer-reviewed science papers. He is chairman of Ketone-IQ and Archive, and a board director of Betr and W. At Anti Fund, he leads technical underwriting and works closely with founders from formation through growth.",
     bio: (
       <>
         Geoff Woo is a Stanford Computer Science graduate, entrepreneur, and
@@ -51,14 +54,18 @@ export const team: TeamMember[] = [
         <ExternalLink href="https://ketone.com">Ketone-IQ</ExternalLink> and{" "}
         <ExternalLink href="https://archive.com">Archive</ExternalLink>, and a
         board director of <ExternalLink href="https://betr.app">Betr</ExternalLink>{" "}
-        and <ExternalLink href="https://getw.com">W</ExternalLink>.
+        and <ExternalLink href="https://getw.com">W</ExternalLink>. At Anti
+        Fund, he leads technical underwriting and works closely with founders
+        from formation through growth.
       </>
     ),
   },
   {
     name: "Jake Paul",
     title: "Co-founder & Managing Partner",
-    profileUrl: "https://en.wikipedia.org/wiki/Jake_Paul",
+    profileUrl: "https://x.com/jakepaul",
+    bioText:
+      "Jake Paul is an entrepreneur and professional boxer. His Paul vs Tyson event reached 65M peak concurrent streams on Netflix, and he was among Google's five most-searched athletes in 2024. He founded Most Valuable Promotions and co-founded Betr and W. At Anti Fund, he brings mass cultural reach, consumer company-building experience, and founder distribution.",
     bio: (
       <>
         Jake Paul is an entrepreneur and professional boxer. His Paul vs Tyson
@@ -73,42 +80,53 @@ export const team: TeamMember[] = [
         </ExternalLink>
         {" "}and co-founded <ExternalLink href="https://betr.app">Betr</ExternalLink>{" "}
         and{" "}
-        <ExternalLink href="https://getw.com">W</ExternalLink>.
+        <ExternalLink href="https://getw.com">W</ExternalLink>. At Anti Fund,
+        he brings mass cultural reach, consumer company-building experience,
+        and founder distribution.
       </>
     ),
   },
   {
     name: "Logan Paul",
     title: "General Partner",
-    profileUrl: "https://www.instagram.com/loganpaul/",
+    profileUrl: "https://x.com/LoganPaul",
+    bioText:
+      "Logan Paul is an entrepreneur, creator, and professional wrestler. He co-founded PRIME and hosts Impaulsive. At Anti Fund, he supports consumer brand building, media distribution, and founder reach.",
     bio: (
       <>
         Logan Paul is an entrepreneur, creator, and professional wrestler. He
-        co-founded <ExternalLink href="https://drinkprime.com">PRIME</ExternalLink>,
-        hosts Impaulsive, and brings global consumer, media, and distribution
-        experience.
+        co-founded <ExternalLink href="https://drinkprime.com">PRIME</ExternalLink>{" "}
+        and hosts Impaulsive. At Anti Fund, he supports consumer brand
+        building, media distribution, and founder reach.
       </>
     ),
   },
   {
     name: "Steve Han",
     title: "Partner",
+    bioText:
+      "Steve Han previously invested at March Capital and worked at Deutsche Bank. Born in Korea and raised across India and China, he studied Economics and Environmental Economics & Policy at UC Berkeley. At Anti Fund, he works across sourcing, technical diligence, and founder support.",
     bio: (
       <>
         Steve Han previously invested at March Capital and worked at Deutsche
         Bank. Born in Korea and raised across India and China, he studied
-        Economics and Environmental Economics & Policy at UC Berkeley.
+        Economics and Environmental Economics & Policy at UC Berkeley. At Anti
+        Fund, he works across sourcing, technical diligence, and founder
+        support.
       </>
     ),
   },
   {
     name: "Laura Brady",
     title: "Managing Director, Capital Formation",
+    bioText:
+      "Laura Brady spent 15 years in institutional capital markets at Bank of America and Knight Capital and previously served as EVP at Strive. She also serves as CEO of Jake Paul's family office and holds a BA in Government from Harvard University.",
     bio: (
       <>
-        Laura Brady is CEO of Jake Paul's family office. She was previously
-        EVP at Strive and spent 15 years in capital markets at Bank of America
-        and Knight Capital. She holds a BA in Government from Harvard University.
+        Laura Brady spent 15 years in institutional capital markets at Bank of
+        America and Knight Capital and previously served as EVP at Strive. She
+        also serves as CEO of Jake Paul's family office and holds a BA in
+        Government from Harvard University.
       </>
     ),
   },
@@ -131,7 +149,7 @@ export default function Team() {
                     width={2048}
                     height={2560}
                     sizes="(min-width: 1280px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 560px, calc(100vw - 40px)"
-                    className="aspect-[4/3] h-auto w-full object-cover object-[center_42%] lg:aspect-[4/5] lg:object-center"
+                    className="aspect-[4/3] h-auto w-full object-cover object-[center_48%]"
                   />
                 </div>
                 <figcaption className="mt-2 paper-label sm:mt-3">General Partners</figcaption>

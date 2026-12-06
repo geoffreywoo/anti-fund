@@ -43,7 +43,7 @@ const builderTraits = [
 ] as const;
 
 const requirements = [
-  "A technical degree from a top university.",
+  "Demonstrated technical depth in software, AI, or engineering (strong computer science or engineering background; degree optional for exceptional builders).",
   "2–4 years of experience in software engineering, data science, or a technical role at a startup, AI lab, or investment firm.",
   "Based in San Francisco or New York City only.",
   "A strong builder experimenting with the latest AI tools, who can build automations, agents, and workflows that people actually use.",
@@ -81,7 +81,7 @@ export default function AssociateJobPage() {
         <article className="px-5 pb-14 sm:px-6 md:px-10 lg:px-14">
           <div className="mx-auto max-w-[66rem]">
             <nav aria-label="Careers" className="mb-4">
-              <Link href="/job" className="inline-flex min-h-11 items-center gap-2 text-sm text-ink-soft transition-colors hover:text-accent">
+              <Link href="/job" className="paper-link inline-flex min-h-11 items-center gap-2 text-sm">
                 <span aria-hidden="true">←</span> All roles
               </Link>
             </nav>
@@ -132,7 +132,8 @@ export default function AssociateJobPage() {
                 <div className="mt-5 max-w-[65ch] space-y-4 text-base leading-relaxed text-ink-soft">
                   <p>
                     Anti Fund is building a new kind of venture capital firm.
-                    Our ambition is to scale into a <strong className="font-medium text-ink">$100B+ asset manager representing the new guard</strong>.
+                    Our ambition is to compound into a <strong className="font-medium text-ink">$100B+ asset manager representing the new guard</strong>—through
+                    concentrated conviction and software leverage rather than headcount sprawl.
                     A firm where managing agents and building automated,
                     proprietary flows of data and information are just as
                     valuable as in-person relationships and technical judgment.

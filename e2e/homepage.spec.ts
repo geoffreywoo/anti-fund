@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import {
+  manifestoHomepageExcerpt,
   manifestoMission,
   manifestoParagraphs,
   manifestoPublished,
 } from "../content/manifesto";
+import { introductionParagraphs } from "../content/positioning";
 
 test("founders and LPs can reach relevant content and contact paths", async ({
   page,
@@ -39,16 +41,15 @@ test("founders and LPs can reach relevant content and contact paths", async ({
       name: "Capital is a commodity. Attention is not.",
     }),
   ).toBeVisible();
-  await expect(hero.getByRole("link")).toHaveCount(0);
+  await expect(hero.getByRole("link")).toHaveCount(3);
   await expect(hero.locator("img")).toHaveCount(0);
   await expect(hero).toContainText("Venture & Growth");
-  await expect(hero.locator(".hero-lede")).toHaveText([
-    "AI makes intelligence and capital abundant, while human trust, cultural power, and the ability to marshal attention become scarce.",
-    "The best companies are led by singular humans who break the status quo and define their era. Anti Fund flies the banner for startup founders who are iconoclastic, rebellious, and courageous enough to do it.",
-    "Founders partner with us early because we’ve built companies ourselves and our brand and community bring customers, tastemakers, and policymakers to our table.",
-  ]);
+  await expect(hero.locator(".hero-lede")).toHaveText(introductionParagraphs);
   await expect(page.locator("#portfolio .section-lede")).toHaveText(
     "We back technical founders at formation and category leaders at growth.",
+  );
+  await expect(page.locator("[data-portfolio-summary]")).toContainText(
+    "57 selected investments · 5 acquisitions · 1 IPO",
   );
   const contactLink = primaryNav.getByRole("link", { name: "Contact", exact: true });
   await contactLink.click();
@@ -64,9 +65,25 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(primaryNav.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("aria-current", "location");
   await expect(page.locator('#help a[href="mailto:founders@antifund.com"]')).toBeVisible();
   await expect(page.locator("#help")).toContainText("Send a deck or product link.");
+  await expect(page.locator("#help")).toContainText("$250K–$30M+");
+  await expect(investors).toContainText("$250K–$30M+");
 
   const manifestoLink = primaryNav.getByRole("link", { name: "Manifesto" });
   await expect(manifestoLink).toHaveAttribute("href", "/manifesto");
+
+  const approachLink = primaryNav.getByRole("link", { name: "Approach" });
+  await approachLink.click();
+  await expect(page).toHaveURL(/#edge/);
+  await expect(approachLink).toHaveAttribute("aria-current", "location");
+
+  await page.locator("#media").scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    const media = document.getElementById("media");
+    if (media) {
+      window.scrollTo(0, media.offsetTop - 80);
+    }
+  });
+  await expect(primaryNav.locator('a[aria-current="location"]')).toHaveCount(0);
 
   const teamLink = primaryNav.getByRole("link", { name: "Team" });
   await teamLink.click();
@@ -132,15 +149,19 @@ test("homepage leads with investments and keeps supporting content accessible", 
     "It’s one of the first questions we ask when we invest. Maybe it’s the buyer for your first pilot. Maybe it’s the engineer you’ve been trying to hire. Give us a name. We’ll make the call.",
     { exact: true },
   )).toBeVisible();
-  const featuredReference = approach.locator("figure:visible").filter({ hasText: "Geoff introduced us to Karim from Ramp who became our investor." });
-  await expect(featuredReference.locator("blockquote")).toHaveText("“Geoff introduced us to Karim from Ramp who became our investor.”");
-  await expect(featuredReference.locator("figcaption")).toContainText("Yoon Yang");
-  await expect(featuredReference.locator("figcaption")).toContainText("Pensive");
+  await expect(approach.getByRole("link", { name: /Give us a name/ })).toHaveAttribute(
+    "href",
+    "mailto:founders@antifund.com?subject=One%20person%20I%20need%20on%20the%20phone",
+  );
+  await expect(approach).toContainText("Attention is not promotion for its own sake");
+  const featuredReference = approach.locator("figure:visible").filter({ hasText: "directly boosted our topline revenue" });
+  await expect(featuredReference.locator("figcaption")).toContainText("Eric Glyman");
+  await expect(featuredReference.locator("figcaption")).toContainText("Ramp");
   await expect(approach.locator("#proof")).toHaveCount(1);
 
   const thesis = page.locator("#thesis");
   await expect(thesis.locator("[data-home-manifesto-excerpt]")).toHaveText(
-    "Our investment thesis",
+    manifestoHomepageExcerpt,
   );
   await expect(thesis.locator("[data-manifesto-paragraph]")).toHaveCount(0);
   await expect(thesis.locator('a[href="/manifesto"]')).toBeVisible();
@@ -231,10 +252,14 @@ test("footer links to the legal page and the legal page renders key notices", as
 
   await legalLink.click();
   await expect(page).toHaveURL(/\/legal$/);
-  await expect(page.getByRole("heading", { name: "Terms of Use" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of use and legal notices.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Terms of Use", exact: true })).toBeVisible();
   await expect(page.locator("main")).toContainText("Anti Fund Investment Fund LLC");
   await expect(page.locator("main")).toContainText(
     "Nothing on this website constitutes an offer to sell",
+  );
+  await expect(page.locator("main")).toContainText(
+    "General inquiries sent to ir@antifund.com are informational only",
   );
 });
 
@@ -385,7 +410,7 @@ test("selected investments expand through a keyboard disclosure", async ({
   const entropyRow = portfolio.locator('[data-company="entropy"]');
   await expect(entropyRow.getByRole("link", { name: "Entropy" })).toHaveAttribute(
     "href",
-    "https://x.com/entropyio?s=11",
+    "https://x.com/entropyio",
   );
   await expect(entropyRow).toContainText("Invested 2026");
   await expect(entropyRow).toContainText("Seed");
@@ -405,9 +430,12 @@ test("selected investments expand through a keyboard disclosure", async ({
     "$1.77T IPO",
   );
 
-  await expect(portfolio).toContainText("* Personal investment");
+  await expect(portfolio).toContainText("* Personal investment by Geoff Woo.");
   const ramp = portfolio.locator('[data-company="ramp"]');
   await expect(ramp).toContainText("Seed* · Series B* · Series D");
+  await expect(ramp.locator("[data-attribution-note]")).toContainText(
+    "Geoff Woo personal: Seed & Series B (2019) · Anti Fund: Series D",
+  );
   await expect(ramp).not.toContainText("Series D*");
   await expect(ramp).not.toContainText("Series E");
   await expect(ramp.locator('[aria-label="Personal investment"]')).toHaveCount(0);
@@ -455,40 +483,42 @@ test("team biographies and selected founder references remain available", async 
   await expect(
     roster.getByRole("link", { name: "peer-reviewed science papers" }),
   ).toBeVisible();
+  await expect(roster.getByRole("link", { name: "Jake Paul" })).toHaveAttribute("href", "https://x.com/jakepaul");
+  await expect(roster.getByRole("link", { name: "Logan Paul" })).toHaveAttribute("href", "https://x.com/LoganPaul");
   await expect(roster).toContainText("chairman of Ketone-IQ and Archive");
   await expect(roster).toContainText("board director of Betr and W");
   await expect(roster).toContainText("Steve Han previously invested at March Capital");
   await expect(roster).toContainText("65M peak concurrent streams on Netflix");
+  await expect(roster).toContainText("Laura Brady spent 15 years in institutional capital markets");
   await expect(roster).toContainText("BA in Government from Harvard University");
 
   const proof = page.locator("#proof");
   await proof.scrollIntoViewIfNeeded();
   await expect(proof.locator("blockquote")).toHaveCount(4);
-  await expect(proof.locator("blockquote:visible")).toHaveCount(0);
-  await expect(proof.getByRole("link", { name: "Gianluca Bencomo", includeHidden: true })).toBeHidden();
-  await expect(proof.getByRole("link", { name: "Eric Glyman", includeHidden: true })).toBeHidden();
+  await expect(proof.locator("blockquote:visible")).toHaveCount(2);
+  await expect(proof.getByRole("link", { name: "Gianluca Bencomo" })).toBeVisible();
+  await expect(proof.getByRole("link", { name: "Eric Glyman" })).toBeVisible();
+  await expect(proof.getByRole("link", { name: "Yoon Yang", includeHidden: true })).toBeHidden();
   await expect(proof.getByRole("link", { name: "Rob Skillington", includeHidden: true })).toBeHidden();
 
   const references = proof.locator("[data-founder-references]");
   await expect(references).toHaveCount(1);
   await expect(references).not.toHaveAttribute("open", "");
   const referenceSummary = references.locator("summary");
-  await expect(referenceSummary).toHaveText("Founder references");
+  await expect(referenceSummary).toContainText("More founder references");
   await referenceSummary.focus();
   await page.keyboard.press("Enter");
   await expect(references).toHaveAttribute("open", "");
-  await expect(references.getByRole("link", { name: "Gianluca Bencomo" })).toBeVisible();
-  await expect(references.getByRole("link", { name: "Eric Glyman" })).toBeVisible();
   await expect(references.getByRole("link", { name: "Yoon Yang" })).toBeVisible();
   await expect(references.getByRole("link", { name: "Rob Skillington" })).toBeVisible();
-  await expect(references).toContainText("Anti Fund was our first investor");
+  await expect(proof).toContainText("Anti Fund was our first investor");
   await expect(proof.locator("blockquote:visible")).toHaveCount(4);
   await expect(proof).toContainText("Geoff Woo invested personally in Ramp's Seed and Series B rounds. Anti Fund invested in Series D.");
   await expect(proof).not.toContainText("Abraham Othman");
   await referenceSummary.focus();
   await page.keyboard.press("Space");
   await expect(references).not.toHaveAttribute("open", "");
-  await expect(proof.locator("blockquote:visible")).toHaveCount(0);
+  await expect(proof.locator("blockquote:visible")).toHaveCount(2);
 });
 
 test("typography pairs readable sans body copy with serif identity and mono metadata", async ({
@@ -521,11 +551,20 @@ test("two field stories lead to the complete media archive through a disclosure"
   await expect(media.getByRole("heading", { level: 2 })).toBeVisible();
   await expect(media.locator("article:visible")).toHaveCount(2);
   await expect(
+    media.getByAltText("Geoff Woo, Palmer Luckey, and Jake Paul at Anduril."),
+  ).toBeVisible();
+  await expect(
     media.getByAltText("Official thumbnail for Jake Paul's General Matter visit, showing Jake with a radiation detector."),
   ).toBeVisible();
   await expect(
-    media.getByAltText("Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail."),
+    media.getByRole("link", { name: "Jake Paul & Geoff Woo on The a16z Show", exact: true }),
   ).toBeVisible();
+  await expect(
+    media.getByRole("link", { name: "20VC: Jake Paul & Geoff Woo on attention as an investing edge", exact: true }),
+  ).toBeVisible();
+  await expect(
+    media.getByAltText("Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail."),
+  ).toBeHidden();
   await expect(
     media.getByAltText("Jake Paul and Geoff Woo visit hardware startups in El Segundo."),
   ).toBeHidden();
@@ -541,6 +580,7 @@ test("two field stories lead to the complete media archive through a disclosure"
   await expect(archive).toHaveAttribute("open", "");
   await expect(media.locator("article:visible")).toHaveCount(5);
   const newImages = [
+    media.getByAltText("Geoff Woo, Palmer Luckey, and Jake Paul at Anduril."),
     media.getByAltText("Official thumbnail for Jake Paul's General Matter visit, showing Jake with a radiation detector."),
     media.getByAltText("Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail."),
   ];
@@ -553,9 +593,6 @@ test("two field stories lead to the complete media archive through a disclosure"
   }
   await expect(
     media.getByAltText("Geoff Woo and Logan Paul in Silicon Valley."),
-  ).toBeVisible();
-  await expect(
-    media.getByAltText("Geoff Woo, Palmer Luckey, and Jake Paul at Anduril."),
   ).toBeVisible();
 
   const expectedLinks = [

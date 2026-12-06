@@ -14,6 +14,15 @@ const links = [
 
 const sectionLinks = links.filter((link) => link.href.startsWith("#"));
 
+const trackedSections = [
+  { href: "#top", linkHref: null },
+  { href: "#portfolio", linkHref: "#portfolio" },
+  { href: "#edge", linkHref: "#edge" },
+  { href: "#team", linkHref: "#team" },
+  { href: "#media", linkHref: null },
+  { href: "#contact", linkHref: "#contact" },
+] as const;
+
 export default function Nav() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -49,29 +58,26 @@ export default function Nav() {
 
     const updateActiveSection = () => {
       frameId = null;
-      const marker = 96;
+      const marker = 140;
       let nextActive: string | null = null;
-      let nearestTop = -Infinity;
 
-      for (const link of sectionLinks) {
-        const section = document.querySelector<HTMLElement>(link.href);
+      for (const entry of trackedSections) {
+        const section = document.querySelector<HTMLElement>(entry.href);
+        if (!section) {
+          continue;
+        }
 
-        const bounds = section?.getBoundingClientRect();
+        const target = section.querySelector<HTMLElement>(".section-frame") ?? section;
+        const bounds = target.getBoundingClientRect();
 
-        if (
-          bounds &&
-          bounds.top <= marker &&
-          bounds.bottom > marker &&
-          bounds.top > nearestTop
-        ) {
-          nextActive = link.href;
-          nearestTop = bounds.top;
+        if (bounds.top <= marker) {
+          nextActive = entry.linkHref;
         }
       }
 
       // A short footer cannot always reach the fixed-header marker.
       const footer = document.getElementById("contact");
-      const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const atPageEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
       if (atPageEnd && footer && footer.getBoundingClientRect().top < window.innerHeight) {
         nextActive = "#contact";
       }
@@ -253,7 +259,7 @@ export default function Nav() {
         </div>
 
         {isScrolled ? (
-          <div className="mx-auto h-px max-w-6xl bg-line/70" aria-hidden="true" />
+          <div className="mx-auto h-px max-w-[66rem] bg-line/70" aria-hidden="true" />
         ) : null}
       </header>
 

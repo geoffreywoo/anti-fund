@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { manifestoParagraphs } from "../content/manifesto";
+import { manifestoHomepageExcerpt, manifestoParagraphs } from "../content/manifesto";
 
 test.use({
   viewport: { width: 375, height: 667 },
@@ -20,9 +20,15 @@ test("mobile navigation preserves content and founder and LP paths", async ({
   expect(heroLineCount).toBeGreaterThanOrEqual(2);
   expect(heroLineCount).toBeLessThanOrEqual(3);
   const hero = page.locator("#top");
-  await expect(hero.getByRole("link")).toHaveCount(0);
+  await expect(hero.getByRole("link")).toHaveCount(3);
   await expect(hero.locator("img")).toHaveCount(0);
   await expect(hero).toContainText("Venture & Growth");
+
+  const viewLinks = page.getByRole("navigation", { name: "Site view" }).getByRole("link");
+  for (const link of await viewLinks.all()) {
+    const box = await link.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  }
 
   const mobileEffects = await page.evaluate(() => {
     const header = document.querySelector(".site-header");
@@ -80,7 +86,7 @@ test("mobile navigation preserves content and founder and LP paths", async ({
   const thesis = page.locator("#thesis");
   await thesis.scrollIntoViewIfNeeded();
   await expect(thesis.locator("[data-home-manifesto-excerpt]")).toHaveText(
-    "Our investment thesis",
+    manifestoHomepageExcerpt,
   );
   await expect(thesis.locator("[data-manifesto-paragraph]")).toHaveCount(0);
   await expect(thesis.locator('a[href="/manifesto"]')).toBeVisible();
