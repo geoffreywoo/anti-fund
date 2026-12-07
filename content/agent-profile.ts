@@ -3,7 +3,6 @@ import {
   featuredCompanies,
   formatStageLabel,
   portfolioGroups,
-  portfolioStats,
 } from "@/components/Portfolio";
 import { team } from "@/components/Team";
 import { founderTestimonials } from "@/components/Testimonials";
@@ -89,7 +88,6 @@ ${introductionParagraphs.join("\n\n")}
 - **Mandate:** ${investmentMandate}
 - **Strategies:** Venture (pre-seed & seed technical founders at formation) · Growth & opportunities (concentrated growth & pre-IPO category leaders)
 - **Stages:** Formation (pre-seed & seed) through concentrated growth and pre-IPO (lead or participate)
-- **Portfolio breadth:** ${portfolioStats.fundTotal} fund investments · ${portfolioStats.personalTotal} personal · ${portfolioStats.acquired} acquisitions · ${portfolioStats.ipo} IPO
 - **Structured endpoints:** [${site}/llms.txt](${site}/llms.txt) · [${site}/portfolio.json](${site}/portfolio.json)
 - **Founder inquiries:** [founders@antifund.com](mailto:founders@antifund.com)
 - **Limited partner inquiries:** [ir@antifund.com](mailto:ir@antifund.com)

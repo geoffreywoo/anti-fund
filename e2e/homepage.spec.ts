@@ -49,9 +49,7 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(page.locator("#portfolio .section-lede")).toHaveText(
     "We back technical founders at formation and category leaders at growth.",
   );
-  await expect(page.locator("[data-portfolio-summary]")).toContainText(
-    "55 fund investments · 2 personal · 5 acquisitions · 1 IPO",
-  );
+  await expect(page.locator("[data-portfolio-summary]")).toHaveCount(0);
 
   const scale = hero.locator("[data-thesis-scale]");
   await expect(scale).toBeVisible();

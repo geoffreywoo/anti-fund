@@ -766,12 +766,6 @@ export default function Portfolio() {
               <p className="section-lede">
                 {investmentMandate}
               </p>
-              <p
-                data-portfolio-summary
-                className="mt-2 font-mono text-xs leading-[1.5] text-ink-muted"
-              >
-                {portfolioStats.fundTotal} fund investments · {portfolioStats.personalTotal} personal · {portfolioStats.acquired} acquisitions · {portfolioStats.ipo} IPO
-              </p>
             </div>
 
             <PortfolioExplorer
