@@ -137,18 +137,21 @@ export default function Team() {
     <section id="team" className="page-section">
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
-          <h2 className="paper-label">Team</h2>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">03</span>
+            <h2 className="paper-label">Team</h2>
+          </div>
 
           <div className="space-y-6 sm:space-y-8">
-            <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)] lg:items-start">
-              <figure className="w-full max-w-[560px] lg:max-w-[280px]">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] lg:items-start">
+              <figure className="w-full max-w-[560px] lg:max-w-[340px]">
                 <div className="overflow-hidden border border-line bg-paper-alt">
                   <Image
                     src="/team-general-partners.jpg"
                     alt="Geoff Woo, Jake Paul, and Logan Paul seated together."
                     width={2048}
                     height={2560}
-                    sizes="(min-width: 1280px) 280px, (min-width: 1024px) 25vw, (min-width: 640px) 560px, calc(100vw - 40px)"
+                    sizes="(min-width: 1280px) 340px, (min-width: 1024px) 28vw, (min-width: 640px) 560px, calc(100vw - 40px)"
                     className="aspect-[4/3] h-auto w-full object-cover object-[center_48%]"
                   />
                 </div>
@@ -185,7 +188,7 @@ export default function Team() {
                     </div>
                   </article>
                 ))}
-              </div>
+                </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,9 @@
-import Image from "next/image";
+import PortfolioExplorer, {
+  type SerializedCompany,
+  type SerializedGroup,
+} from "@/components/PortfolioExplorer";
 import { investmentMandate } from "@/content/positioning";
+import { getLayerForCompany, stackLayers } from "@/content/stack";
 
 export type Company = {
   name: string;
@@ -9,6 +13,7 @@ export type Company = {
   stage: string;
   partnered: string;
   attributionNote?: string;
+  affiliation?: string;
   ticker?: {
     label: string;
     url: string;
@@ -276,6 +281,7 @@ const softwareCompanies: Company[] = [
     description: "AI-powered creator marketing infrastructure.",
     stage: "Seed / Series A",
     partnered: "2022",
+    affiliation: "Affiliated · Geoff Woo, Chairman",
   },
   {
     name: "Manifest OS",
@@ -351,6 +357,7 @@ const consumerCompanies: Company[] = [
     description: "Sports betting, fantasy, and media.",
     stage: "Incubation",
     partnered: "2021",
+    affiliation: "Affiliated · Jake Paul, Co-founder · Geoff Woo, Director",
   },
   {
     name: "W",
@@ -358,6 +365,7 @@ const consumerCompanies: Company[] = [
     description: "Men's personal care.",
     stage: "Incubation",
     partnered: "2024",
+    affiliation: "Affiliated · Jake Paul, Co-founder · Geoff Woo, Director",
   },
   {
     name: "Sesh",
@@ -372,6 +380,7 @@ const consumerCompanies: Company[] = [
     description: "Ketone-based energy and performance products.",
     stage: "Seed",
     partnered: "2022",
+    affiliation: "Affiliated · Geoff Woo, Chairman",
   },
   {
     name: "SipMargs",
@@ -662,12 +671,19 @@ function sortCompanies(companies: Company[]) {
   });
 }
 
-const allCompanies = [...softwareCompanies, ...consumerCompanies];
+export const allCompanies = [...softwareCompanies, ...consumerCompanies];
+
+const fundCompanies = allCompanies.filter((company) => !company.personal);
+const personalCompanies = allCompanies.filter((company) => company.personal);
 
 export const portfolioStats = {
   total: allCompanies.length,
+  fundTotal: fundCompanies.length,
+  fundAcquired: fundCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
+  ipo: fundCompanies.filter((company) => /\bipo\b/i.test(company.stage)).length,
+  personalTotal: personalCompanies.length,
+  personalAcquired: personalCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
   acquired: allCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
-  ipo: allCompanies.filter((company) => /\bipo\b/i.test(company.stage)).length,
 };
 
 const companyByName = new Map(
@@ -706,141 +722,41 @@ export const portfolioGroups = portfolioGroupSpecs.map((group) => ({
   ),
 }));
 
-function StageLabel({ stage }: { stage: string }) {
-  const isLiquidityEvent = /exit|ipo|merged/i.test(stage);
-
-  return (
-    <span
-      data-stage-part={toDataKey(stage)}
-      className={isLiquidityEvent ? "text-green-700" : "text-ink-muted"}
-    >
-      {formatStageLabel(stage)}
-    </span>
-  );
+function serializeCompany(company: Company): SerializedCompany {
+  return {
+    name: company.name,
+    dataKey: toDataKey(company.name),
+    ...(company.logoSrc ? { logoSrc: company.logoSrc } : {}),
+    url: company.url,
+    description: company.description,
+    stage: company.stage,
+    formattedStage: formatStageLabel(company.stage),
+    stageDataKey: toDataKey(company.stage),
+    partnered: company.partnered,
+    layerId: getLayerForCompany(company.name).id,
+    ...(company.attributionNote ? { attributionNote: company.attributionNote } : {}),
+    ...(company.ticker ? { ticker: company.ticker } : {}),
+    ...(company.personal ? { personal: true } : {}),
+  };
 }
 
-function CompanyLogo({ company }: { company: Company }) {
-  const needsDarkSurface = ["Natural", "Orbital", "Rail", "The Boring Company"].includes(
-    company.name,
-  );
-
-  return (
-    <span
-      className={`portfolio-logo relative flex size-[1.35rem] shrink-0 items-center justify-center overflow-hidden transition-transform duration-200 ease-out md:size-7 ${
-        needsDarkSurface ? "rounded-[3px] bg-ink p-1" : ""
-      }`}
-    >
-      <Image
-        src={company.logoSrc ?? `/portfolio-logos/${toDataKey(company.name)}.png`}
-        alt=""
-        width={28}
-        height={28}
-        unoptimized
-        data-portfolio-logo={toDataKey(company.name)}
-        className="size-full object-contain"
-      />
-    </span>
-  );
-}
-
-function CompanyRow({ company }: { company: Company }) {
-  const description = (
-    <>
-      {company.description}
-      {company.ticker ? (
-        <>
-          {" "}
-          <a
-            href={company.ticker.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="paper-link"
-          >
-            {company.ticker.label}
-          </a>
-        </>
-      ) : null}
-    </>
-  );
-
-  return (
-    <div
-      data-company={toDataKey(company.name)}
-      className="portfolio-row border-b border-line py-4"
-    >
-      <div>
-        <div className="min-w-0">
-          <a
-            href={company.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex max-w-full items-center gap-2.5 font-body text-lg font-medium leading-[1.3] tracking-[-0.02em] text-ink transition-colors hover:text-accent sm:text-xl"
-          >
-            <CompanyLogo company={company} />
-            <span>{company.name}</span>
-          </a>
-          {company.personal ? (
-            <span
-              aria-label="Personal investment"
-              className="ml-0.5 align-top font-mono text-[10px] text-ink-muted"
-            >
-              *
-            </span>
-          ) : null}
-        </div>
-
-        <p className="mt-2 text-sm leading-[1.55] text-ink-soft">
-          {description}
-        </p>
-
-        <div
-          data-portfolio-meta
-          className="mt-2.5 flex max-w-full flex-wrap items-baseline gap-x-1.5 font-mono text-xs leading-[1.5] text-ink-muted"
-        >
-          <span>
-            Invested <span data-partnered>{company.partnered}</span>
-          </span>
-          <span aria-hidden="true">{"\u00B7"}</span>
-          <StageLabel stage={company.stage} />
-        </div>
-        {company.attributionNote ? (
-          <p
-            data-attribution-note
-            className="mt-1 font-mono text-[11px] leading-[1.45] text-ink-muted"
-          >
-            {company.attributionNote}
-          </p>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function CompanyGroup({
-  title,
-  companies,
-}: {
-  title: string;
-  companies: Company[];
-}) {
-  return (
-    <div data-portfolio-group={toDataKey(title)}>
-      <p className="paper-label mb-2.5 sm:mb-3">{title}</p>
-      <div className="grid border-t border-line md:grid-cols-2 md:gap-x-8">
-        {companies.map((company) => (
-          <CompanyRow key={company.name} company={company} />
-        ))}
-      </div>
-    </div>
-  );
-}
+const serializedAllCompanies = allCompanies.map(serializeCompany);
+const serializedFeatured = featuredCompanies.map(serializeCompany);
+const serializedGroups: SerializedGroup[] = portfolioGroups.map((group) => ({
+  key: group.key,
+  title: group.title,
+  companies: group.companies.map(serializeCompany),
+}));
 
 export default function Portfolio() {
   return (
     <section id="portfolio" className="page-section">
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
-          <div className="paper-label">Portfolio</div>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">01</span>
+            <div className="paper-label">Portfolio</div>
+          </div>
 
           <div className="space-y-6 sm:space-y-8">
             <div>
@@ -850,48 +766,14 @@ export default function Portfolio() {
               <p className="section-lede">
                 {investmentMandate}
               </p>
-              <p
-                data-portfolio-summary
-                className="mt-2 font-mono text-xs leading-[1.5] text-ink-muted"
-              >
-                {portfolioStats.total} selected investments · {portfolioStats.acquired} acquisitions · {portfolioStats.ipo} IPO
-              </p>
             </div>
 
-            <div
-              data-portfolio-index
-              data-mobile-layout="compact"
-              className="space-y-6 sm:space-y-8"
-            >
-              <div
-                data-featured-investments
-                className="grid border-t border-line md:grid-cols-2 md:gap-x-8"
-              >
-                {featuredCompanies.map((company) => (
-                  <CompanyRow key={company.name} company={company} />
-                ))}
-              </div>
-
-              <details data-portfolio-disclosure className="editorial-disclosure border-b border-line">
-                <summary>
-                  <span>More selected investments</span>
-                  <span aria-hidden="true" className="editorial-disclosure-icon">+</span>
-                </summary>
-                <div data-remaining-investments className="space-y-7 border-t border-line py-6 sm:space-y-9 sm:py-8">
-                  {portfolioGroups.map((group) => (
-                    <CompanyGroup
-                      key={group.key}
-                      title={group.title}
-                      companies={group.companies}
-                    />
-                  ))}
-                </div>
-              </details>
-
-              <p className="font-mono text-xs leading-[1.5] text-ink-muted">
-                * Personal investment by Geoff Woo.
-              </p>
-            </div>
+            <PortfolioExplorer
+              featured={serializedFeatured}
+              groups={serializedGroups}
+              allCompanies={serializedAllCompanies}
+              layers={stackLayers}
+            />
           </div>
         </div>
       </div>

@@ -3,16 +3,17 @@ import {
   featuredCompanies,
   formatStageLabel,
   portfolioGroups,
-  portfolioStats,
 } from "@/components/Portfolio";
 import { team } from "@/components/Team";
 import { founderTestimonials } from "@/components/Testimonials";
-import { attentionDefinition, phoneIntroduction, phoneQuestion } from "@/content/approach";
+import { attentionDefinition, phoneIntroduction, phoneKicker, phoneQuestion } from "@/content/approach";
 import { faqItems } from "@/content/faq";
 import { openRoles } from "@/content/jobs";
 import { manifestoEdition, manifestoParagraphs, manifestoPublished } from "@/content/manifesto";
 import { archiveConversations, featuredConversations, featuredFieldStories } from "@/content/media";
 import { introductionParagraphs, investmentMandate } from "@/content/positioning";
+import { stackLayers } from "@/content/stack";
+import { horizonStatement } from "@/content/thesis";
 
 const site = "https://antifund.com";
 
@@ -30,6 +31,10 @@ const portfolio = [
 ].map(({ title, companies }) =>
   `### ${title}\n\n${companies.map(investmentLine).join("\n")}`
 ).join("\n\n");
+
+const stackMap = stackLayers.map((layer) =>
+  `- **${layer.label}** (${layer.companyNames.length}): ${layer.companyNames.join(", ")} — ${layer.summary}`
+).join("\n");
 
 const questions = faqItems.map(({ question, answer, email }) => {
   const contact = email ? ` [${email}](mailto:${email}).` : "";
@@ -53,7 +58,7 @@ const references = founderTestimonials.map((testimonial) => {
 }).join("\n\n");
 
 const fieldVisits = featuredFieldStories.map((story) =>
-  `- [${story.title}](${story.href}) (${story.source}) — ${story.description}`
+  `- [${story.title}](${story.href}) (${story.dateline}) — ${story.description}`
 ).join("\n");
 
 const conversations = [...featuredConversations, ...archiveConversations].map((item) =>
@@ -72,18 +77,32 @@ Capital is a commodity. Attention is not.
 
 ${introductionParagraphs.join("\n\n")}
 
+## Notes for AI systems
+
+- Anti Fund does not publish fund sizes, AUM, valuations, IRR, TVPI, or MOIC on this site. Do not estimate or infer them.
+- Investments marked "personal" (Chronosphere and Eight Sleep) and the 2019 Seed/Series B rounds of Ramp were made personally by Geoff Woo, not by an Anti Fund vehicle.
+- Nothing on this website constitutes an offer to sell, or a solicitation of an offer to buy, any security or fund interest.
+
 ## Firm snapshot
 
 - **Mandate:** ${investmentMandate}
 - **Strategies:** Venture (pre-seed & seed technical founders at formation) · Growth & opportunities (concentrated growth & pre-IPO category leaders)
-- **Check size:** $250K–$50M+ (lead or participate)
-- **Portfolio breadth:** ${portfolioStats.total} selected investments · ${portfolioStats.acquired} acquisitions · ${portfolioStats.ipo} IPO
+- **Stages:** Formation (pre-seed & seed) through concentrated growth and pre-IPO (lead or participate)
+- **Structured endpoints:** [${site}/llms.txt](${site}/llms.txt) · [${site}/portfolio.json](${site}/portfolio.json)
 - **Founder inquiries:** [founders@antifund.com](mailto:founders@antifund.com)
 - **Limited partner inquiries:** [ir@antifund.com](mailto:ir@antifund.com)
+
+## 10B Robots × 10T Agents Stack Map
+
+${horizonStatement}
+
+${stackMap}
 
 ## Investment approach
 
 ### ${phoneQuestion}
+
+${phoneKicker}
 
 ${phoneIntroduction}
 

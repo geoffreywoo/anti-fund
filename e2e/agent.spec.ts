@@ -11,6 +11,36 @@ test("the agent reader displays and copies the public Markdown file", async ({
 
   await page.goto("/");
   await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", /\/llms\.txt$/);
+  await expect(page.locator('link[rel="alternate"][type="application/json"]')).toHaveAttribute("href", /\/portfolio\.json$/);
+
+  const mdNeg = await request.get("/", { headers: { Accept: "text/markdown" } });
+  expect(mdNeg.status()).toBe(200);
+  expect(mdNeg.headers()["content-type"]).toMatch(/^text\/markdown\b/i);
+  expect(await mdNeg.text()).toBe(markdown);
+
+  const jsonRes = await request.get("/portfolio.json");
+  expect(jsonRes.status()).toBe(200);
+  expect(jsonRes.headers()["content-type"]).toMatch(/^application\/json\b/i);
+  const portfolioData = await jsonRes.json();
+  expect(portfolioData.summary.total).toBe(57);
+  expect(portfolioData.summary.fundInvestments).toBe(55);
+  expect(portfolioData.summary.personalInvestments).toBe(2);
+  expect(portfolioData.investments).toHaveLength(57);
+  const rampRecord = portfolioData.investments.find((item: { slug: string }) => item.slug === "ramp");
+  expect(rampRecord?.investorScope).toBe("mixed");
+  expect(rampRecord?.rounds).toEqual([
+    { stage: "Seed", year: 2019, investor: "geoff-woo-personal" },
+    { stage: "Series B", year: 2019, investor: "geoff-woo-personal" },
+    { stage: "Series D", investor: "anti-fund" },
+  ]);
+
+  const robotsRes = await request.get("/robots.txt");
+  expect(robotsRes.status()).toBe(200);
+  expect(await robotsRes.text()).toContain("Sitemap: https://antifund.com/sitemap.xml");
+
+  const sitemapRes = await request.get("/sitemap.xml");
+  expect(sitemapRes.status()).toBe(200);
+  expect(await sitemapRes.text()).toContain("https://antifund.com/agent");
   for (const paragraph of await page.locator("#top .hero-lede").allInnerTexts()) {
     expect(markdown).toContain(paragraph);
   }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function AgentReader({ markdown }: { markdown: string }) {
+export default function AgentReader() {
   const [feedback, setFeedback] = useState("");
   const [canCopy, setCanCopy] = useState(false);
 
@@ -11,6 +11,7 @@ export default function AgentReader({ markdown }: { markdown: string }) {
   }, []);
 
   async function copyMarkdown() {
+    const markdown = document.querySelector("main pre")?.textContent ?? "";
     try {
       await navigator.clipboard.writeText(markdown);
       setFeedback("Copied.");
@@ -20,15 +21,13 @@ export default function AgentReader({ markdown }: { markdown: string }) {
   }
 
   return (
-    <>
-      <div className="agent-toolbar">
-        <button type="button" className="agent-copy" disabled={!canCopy} onClick={copyMarkdown}>
-          Copy markdown
-        </button>
-        <a href="/llms.txt">Open /llms.txt</a>
-        <span role="status">{feedback}</span>
-      </div>
-      <pre className="agent-markdown">{markdown}</pre>
-    </>
+    <div className="agent-toolbar">
+      <button type="button" className="agent-copy" disabled={!canCopy} onClick={copyMarkdown}>
+        Copy markdown
+      </button>
+      <a href="/llms.txt">Open /llms.txt</a>
+      <a href="/portfolio.json">Open /portfolio.json</a>
+      <span role="status">{feedback}</span>
+    </div>
   );
 }

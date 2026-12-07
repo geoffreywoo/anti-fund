@@ -10,6 +10,11 @@ export const faqItems = [
       "We want to understand what you see that other people are missing and why you can’t leave it alone. We look for exceptional intelligence, almost unreasonable ambition, and the kind of character that makes us want to be in business with you for a decade.",
   },
   {
+    question: "Why ten billion robots and ten trillion agents?",
+    answer:
+      "It is the scale we invest toward. As machine intelligence and labor become abundant, durable value concentrates in the physical bottlenecks machines depend on—energy, silicon, actuation, autonomy, and defense—the financial rails agents transact on, and the human trust and attention that decide which companies win.",
+  },
+  {
     question: "What should founders send?",
     answer:
       "Tell us what you’re building, why it matters, and what you see that others don’t. Send a deck or product link to",
@@ -26,9 +31,9 @@ export const faqItems = [
       "We stay close during consequential moments: product launches, financing rounds, senior hires, customer introductions, narrative resets, board pressure, and strategic forks where the next decision changes the company.",
   },
   {
-    question: "What's your check size?",
+    question: "How do you invest across stages?",
     answer:
-      "We invest between $250K–$50M+. We are comfortable both leading and participating.",
+      "We invest from first check at formation through concentrated growth and pre-IPO rounds. We are comfortable both leading and participating.",
   },
   {
     question: "How can I invest in the fund?",

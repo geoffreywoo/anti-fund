@@ -26,7 +26,7 @@ function FieldStory({ item }: { item: FieldStoryItem }) {
         />
       </a>
       <div>
-        <p className="paper-label">{item.source}</p>
+        <p className="paper-label">{item.dateline}</p>
         <h3 className="mt-2 font-body text-lg font-medium leading-snug text-ink sm:text-xl">
           <a
             href={item.href}
@@ -77,7 +77,10 @@ export default function Media() {
     <section id="media" className="page-section">
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
-          <div className="paper-label">Field notes</div>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">04</span>
+            <div className="paper-label">Field notes</div>
+          </div>
 
           <div className="space-y-6 sm:space-y-8">
             <h2 className="section-heading">On the ground.</h2>
