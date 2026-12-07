@@ -16,7 +16,10 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-6xl border-t border-line pt-6 sm:pt-8">
         <div className="mb-8 grid gap-8 sm:mb-10 lg:grid-cols-[120px_minmax(0,1fr)] lg:gap-8">
-          <h2 className="paper-label">Contact</h2>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">05</span>
+            <h2 className="paper-label">Contact</h2>
+          </div>
           <div>
             <div className="grid gap-8 sm:grid-cols-2 sm:gap-10">
               <div id="help" aria-labelledby="founders-title">
@@ -25,7 +28,7 @@ export default function Footer() {
                   Tell us what you&apos;re building, what you see that others don&apos;t, and the one person you need on the phone. Send a deck or product link.
                 </p>
                 <p className="mt-2 font-mono text-xs text-ink-muted">
-                  Checks: $250K–$50M+ · Lead or participate
+                  Formation through pre-IPO · Lead or participate
                 </p>
                 <a href="mailto:founders@antifund.com" aria-label="Founder correspondence: founders@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   founders@antifund.com
@@ -44,7 +47,7 @@ export default function Footer() {
                   </div>
                 </dl>
                 <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-ink-soft">
-                  Concentrated conviction across formation and growth ($250K–$50M+ checks). We do not publish fund sizes or performance on this site; institutional allocators and aligned family offices can reach our capital formation team directly.
+                  Concentrated conviction from formation through growth. Institutional allocators and aligned family offices can reach our capital formation team directly.
                 </p>
                 <a href="mailto:ir@antifund.com" aria-label="Limited partner correspondence: ir@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   ir@antifund.com

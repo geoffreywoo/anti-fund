@@ -1,13 +1,6 @@
 import { allCompanies, type Company, portfolioStats } from "@/components/Portfolio";
 import { getLayerForCompany, stackLayers } from "@/content/stack";
-import {
-  designLoadDisclaimer,
-  designLoadMetrics,
-  designLoadStatement,
-  designLoadSubline,
-  siteAsOf,
-  siteRevision,
-} from "@/content/thesis";
+import { horizonMetrics, horizonStatement } from "@/content/thesis";
 
 export const dynamic = "force-static";
 
@@ -64,8 +57,6 @@ function parseRounds(company: Company): RoundAttribution[] {
 
 const payload = {
   schemaVersion: "antifund.portfolio/v1",
-  revision: siteRevision,
-  asOf: siteAsOf,
   entity: {
     name: "Anti Fund",
     legalName: "Anti Fund Investment Fund LLC",
@@ -81,20 +72,18 @@ const payload = {
     personalInvestments: portfolioStats.personalTotal,
     personalAcquisitions: portfolioStats.personalAcquired,
   },
-  designLoad: {
-    statement: designLoadStatement,
-    subline: designLoadSubline,
-    disclaimer: designLoadDisclaimer,
-    metrics: designLoadMetrics.map(({ id, value, unitLabel, subline }) => ({
+  thesis: {
+    statement: horizonStatement,
+    metrics: horizonMetrics.map(({ id, value, display, label, description }) => ({
       id,
       value,
-      unitLabel,
-      subline,
+      display,
+      label,
+      description,
     })),
   },
-  stackLayers: stackLayers.map(({ id, axis, label, summary, companyNames }) => ({
+  stackLayers: stackLayers.map(({ id, label, summary, companyNames }) => ({
     id,
-    axis,
     label,
     summary,
     count: companyNames.length,
@@ -108,7 +97,6 @@ const payload = {
       url: company.url,
       description: company.description,
       layer: layer.id,
-      axis: layer.axis,
       firstInvested: Number(company.partnered),
       stage: company.stage,
       status: getStatus(company.stage),

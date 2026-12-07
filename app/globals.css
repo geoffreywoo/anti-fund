@@ -1,25 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf8f1;
-  --color-paper-alt: #f1ede2;
-  --color-paper-shadow: #e6dfd1;
-  --color-ink: #141414;
-  --color-ink-soft: #373631;
-  --color-ink-muted: #59574f;
-  --color-line: #cdc5b7;
-  --color-line-strong: #948d7f;
-  --color-accent: #6f1d1b;
-  --color-accent-quiet: #31533d;
-  --color-plate: #0e100f;
-  --color-plate-raised: #161917;
-  --color-plate-ink: #ece8dc;
-  --color-plate-ink-soft: #c9c5b8;
-  --color-plate-ink-muted: #a7a597;
-  --color-plate-line: #2c312e;
-  --color-plate-line-strong: #5c655f;
-  --color-signal: #e2614b;
-  --color-plate-bits: #8fb59a;
+  --color-paper: #f7f5ee;
+  --color-paper-alt: #efece3;
+  --color-paper-shadow: #e3ded2;
+  --color-ink: #111211;
+  --color-ink-soft: #383834;
+  --color-ink-muted: #64625b;
+  --color-line: #d8d3c8;
+  --color-line-strong: #9c968a;
+  --color-accent: #7a231e;
+  --color-accent-quiet: #2e523d;
   --z-grain: 0;
   --z-nav: 110;
   --z-modal: 120;
@@ -37,19 +28,18 @@
   --section-space: 56px;
 }
 
-/* Machine surface polarity for /agent while keeping paper everywhere else. */
-[data-surface="machine"],
-:root:has(main[data-surface="machine"]) {
-  --color-paper: #0e100f;
-  --color-paper-alt: #161917;
-  --color-ink: #ece8dc;
-  --color-ink-soft: #c9c5b8;
-  --color-ink-muted: #a7a597;
-  --color-line: #2c312e;
-  --color-line-strong: #5c655f;
-  --color-accent: #e2614b;
-  --color-accent-quiet: #8fb59a;
-  color-scheme: dark;
+.section-rail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+}
+
+.section-index {
+  color: var(--color-accent);
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
 }
 
 .font-mono {
@@ -166,8 +156,37 @@
   }
 
   .section-frame > .paper-label { padding-top: 6px; }
+  .section-frame > .section-rail {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 4px;
+  }
   .hero-section { padding-top: 104px; }
   .hero-frame { padding-block: 24px; }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .hero-section {
+    position: relative;
+  }
+
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(17, 18, 17, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 18, 17, 0.032) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: top center;
+    -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 24%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse 88% 85% at 50% 24%, #000 45%, transparent 100%);
+  }
+
+  .hero-section > .mx-auto {
+    position: relative;
+  }
 }
 
 html {
@@ -307,33 +326,6 @@ body {
   font-family: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-.agent-controls {
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--color-line);
-  background: var(--color-paper-alt);
-  padding: 1rem;
-}
-
-.agent-meta-list {
-  display: grid;
-  gap: 0.75rem 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  font-size: 0.75rem;
-  line-height: 1.5;
-}
-
-.agent-meta-list dt {
-  color: var(--color-ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.agent-meta-list dd {
-  margin-top: 0.2rem;
-  color: var(--color-ink);
-  overflow-wrap: anywhere;
-}
-
 .agent-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -369,99 +361,62 @@ body {
   .agent-toolbar .agent-copy { display: none; }
 }
 
-/* Matte Graphite Design Load / Denominator Plate */
-.plate-band {
-  position: relative;
-  margin-inline: calc(var(--page-gutter) * -1);
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--page-gutter);
-  background: var(--color-plate);
-  color: var(--color-plate-ink);
-  border-block: 1px solid var(--color-plate-line);
+/* Unified Hero Scale Band & Portfolio Thesis Filter */
+.horizon-scale {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
 }
 
-.plate-frame {
-  position: relative;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid var(--color-plate-line);
-  background: var(--color-plate);
-}
-
-.plate-reg {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-style: solid;
-  border-color: var(--color-plate-line-strong);
-  pointer-events: none;
-}
-
-.plate-reg-tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-.plate-reg-tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
-.plate-reg-bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
-.plate-reg-br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
-
-.plate-numeral {
+.horizon-numeral {
   font-family: var(--font-source-serif), Georgia, serif;
-  font-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
   font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.plate-fraction-bar {
-  height: 2px;
-  background: var(--color-signal);
-  transform-origin: left;
+.portfolio-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.plate-stack-layer {
-  width: 100%;
-  text-align: left;
-  border: 1px solid var(--color-plate-line);
-  background: var(--color-plate-raised);
-  padding: 0.875rem 1rem;
-  color: var(--color-plate-ink);
+.portfolio-filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  background: transparent;
+  color: var(--color-ink-soft);
+  font: 500 11px/1 var(--font-plex-mono), ui-monospace, monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
-    opacity 140ms var(--ease-draft),
+    background-color 140ms var(--ease-draft),
     border-color 140ms var(--ease-draft),
-    background-color 140ms var(--ease-draft);
+    color 140ms var(--ease-draft);
 }
 
-.plate-stack-layer:hover,
-.plate-stack-layer[aria-pressed="true"] {
-  border-color: var(--color-plate-ink);
+.portfolio-filter-tab:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
 }
 
-.plate-stack-grid[data-filtering="true"] .plate-stack-layer:not([aria-pressed="true"]) {
-  opacity: 0.4;
-}
-
-.plate-stack-human {
-  border-color: var(--color-signal);
-  background: #171312;
+.portfolio-filter-tab[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .portfolio-row:hover .portfolio-logo,
   .portfolio-row:focus-within .portfolio-logo {
     transform: translateY(-1px);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (pointer: fine) {
-    @keyframes plate-rule-draw {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-
-    .plate-fraction-bar {
-      animation: plate-rule-draw 640ms var(--ease-draft) both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 35%;
-    }
   }
 }
 
@@ -485,8 +440,7 @@ body {
   }
 
   .portfolio-logo,
-  .plate-stack-layer,
-  .plate-fraction-bar,
+  .portfolio-filter-tab,
   .nav-section-link,
   .nav-section-link::after,
   .editorial-disclosure > summary,
@@ -568,35 +522,4 @@ footer > .max-w-6xl {
 
 #thesis, #manifesto {
   scroll-margin-top: 88px;
-}
-
-@media print {
-  .plate-band,
-  [data-surface="machine"],
-  :root:has(main[data-surface="machine"]) {
-    --color-plate: #ffffff;
-    --color-plate-raised: #ffffff;
-    --color-plate-ink: #141414;
-    --color-plate-ink-soft: #373631;
-    --color-plate-ink-muted: #59574f;
-    --color-plate-line: #cdc5b7;
-    --color-plate-line-strong: #948d7f;
-    --color-signal: #6f1d1b;
-    --color-plate-bits: #31533d;
-    --color-paper: #ffffff;
-    --color-paper-alt: #ffffff;
-    --color-ink: #141414;
-    --color-ink-soft: #373631;
-    --color-ink-muted: #59574f;
-    --color-line: #cdc5b7;
-    --color-line-strong: #948d7f;
-    --color-accent: #6f1d1b;
-    background: #ffffff !important;
-    color: #141414 !important;
-    color-scheme: light;
-  }
-
-  .plate-stack-human {
-    background: #ffffff !important;
-  }
 }

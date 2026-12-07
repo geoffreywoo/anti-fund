@@ -31,7 +31,10 @@ export default function Edge() {
     <section id="edge" className="page-section">
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
-          <h2 className="paper-label">Investment approach</h2>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">02</span>
+            <h2 className="paper-label">Investment approach</h2>
+          </div>
           <div className="section-body">
             <div>
               <p className="mb-2 font-mono text-xs text-ink-muted">{phoneKicker}</p>

@@ -17,7 +17,7 @@ export type ConversationItem = {
 export const featuredFieldStories: FieldStoryItem[] = [
   {
     source: "Field visit / Anduril",
-    dateline: "COSTA MESA, CA · AUTONOMY & DEFENSE · GEOFF WOO, JAKE PAUL",
+    dateline: "Costa Mesa, CA · Field visit",
     title: "Inside Anduril with Palmer Luckey",
     description:
       "On the ground in Costa Mesa with Palmer Luckey—examining autonomous defense systems, software-defined manufacturing, and how modern hardware companies scale at speed.",
@@ -27,7 +27,7 @@ export const featuredFieldStories: FieldStoryItem[] = [
   },
   {
     source: "Field visit / General Matter",
-    dateline: "PADUCAH, KY · POWER & FUEL · JAKE PAUL",
+    dateline: "Paducah, KY · Field visit",
     title: "Inside General Matter with Jake Paul",
     description:
       "On site in Paducah, Kentucky, where General Matter is rebuilding domestic uranium enrichment—bringing public visibility to one of America’s most consequential energy chokepoints.",
@@ -37,7 +37,7 @@ export const featuredFieldStories: FieldStoryItem[] = [
   },
   {
     source: "Field visit / Washington, D.C.",
-    dateline: "WASHINGTON, D.C. · POLICY & INDUSTRIAL CAPACITY · GEOFF WOO, JAKE PAUL, LOGAN PAUL",
+    dateline: "Washington, D.C. · Field visit",
     title: "Geoff Woo, Jake & Logan Paul visit the Pentagon",
     description:
       "In Washington, D.C. at the Pentagon and Treasury—advocating for defense-tech founders, domestic industrial capacity, and faster adoption of frontier American hardware.",
@@ -47,7 +47,7 @@ export const featuredFieldStories: FieldStoryItem[] = [
   },
   {
     source: "Field visit / El Segundo",
-    dateline: "EL SEGUNDO, CA · HARD TECH · JAKE PAUL, GEOFF WOO",
+    dateline: "El Segundo, CA · Field visit",
     title: "Jake Paul & Geoff Woo visit El Segundo",
     description:
       "Inside the factories and garages of El Segundo’s hard-tech builders—meeting robotics, aerospace, and defense founders building physical systems from scratch.",
@@ -57,7 +57,7 @@ export const featuredFieldStories: FieldStoryItem[] = [
   },
   {
     source: "Anti Fund / Silicon Valley",
-    dateline: "SILICON VALLEY, CA · AI NETWORK · GEOFF WOO, LOGAN PAUL",
+    dateline: "Silicon Valley, CA · Field visit",
     title: "48 hours with Anti Fund",
     description:
       "Across Silicon Valley with Sam Altman, Sequoia, and Anti Fund founders—showing how our network connects early builders with the leaders shaping AI.",

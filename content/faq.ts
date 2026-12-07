@@ -12,7 +12,7 @@ export const faqItems = [
   {
     question: "Why ten billion robots and ten trillion agents?",
     answer:
-      "It is our underwriting design load, not a forecast—roughly one robot and a thousand agents per person. As intelligence and labor get cheaper, durable value concentrates in the physical chokepoints machines depend on—energy, silicon, actuation, autonomy, and defense—the financial rails agents transact on, and the human trust and attention that decide which companies win.",
+      "It is the scale we invest toward. As machine intelligence and labor become abundant, durable value concentrates in the physical bottlenecks machines depend on—energy, silicon, actuation, autonomy, and defense—the financial rails agents transact on, and the human trust and attention that decide which companies win.",
   },
   {
     question: "What should founders send?",
@@ -31,9 +31,9 @@ export const faqItems = [
       "We stay close during consequential moments: product launches, financing rounds, senior hires, customer introductions, narrative resets, board pressure, and strategic forks where the next decision changes the company.",
   },
   {
-    question: "What's your check size?",
+    question: "How do you invest across stages?",
     answer:
-      "We invest between $250K–$50M+. We are comfortable both leading and participating.",
+      "We invest from first check at formation through concentrated growth and pre-IPO rounds. We are comfortable both leading and participating.",
   },
   {
     question: "How can I invest in the fund?",

@@ -50,21 +50,18 @@ test("founders and LPs can reach relevant content and contact paths", async ({
     "We back technical founders at formation and category leaders at growth.",
   );
   await expect(page.locator("[data-portfolio-summary]")).toContainText(
-    "55 fund investments · 4 acquisitions · 1 IPO · plus 2 personal investments by Geoff Woo (1 acquired)",
+    "55 fund investments · 2 personal · 5 acquisitions · 1 IPO",
   );
 
-  const plate = page.locator("[data-design-load-plate]");
-  await expect(plate).toBeVisible();
-  await expect(plate).toContainText("Robots");
-  await expect(plate).toContainText("Agents");
-  await expect(plate).toContainText("24");
-  await expect(plate).toContainText("Two of these numbers compound. One never will.");
-  const autonomyLayer = plate.locator('[data-stack-layer="autonomy"]');
-  await autonomyLayer.click();
-  await expect(autonomyLayer).toHaveAttribute("aria-pressed", "true");
-  await expect(plate.locator("[data-stack-inspector]")).toContainText("Autonomy & Defense");
-  await plate.getByRole("button", { name: "Show all 57" }).click();
-  await expect(autonomyLayer).toHaveAttribute("aria-pressed", "false");
+  const scale = hero.locator("[data-thesis-scale]");
+  await expect(scale).toBeVisible();
+  await expect(scale).toContainText("10B");
+  await expect(scale).toContainText("Robots");
+  await expect(scale).toContainText("10T");
+  await expect(scale).toContainText("Agents");
+  await expect(scale).toContainText("24h");
+  await expect(scale).toContainText("Human attention");
+  await expect(scale).toContainText("Two of these numbers compound. One never will.");
   const contactLink = primaryNav.getByRole("link", { name: "Contact", exact: true });
   await contactLink.click();
   await expect(page).toHaveURL(/#contact$/);
@@ -79,8 +76,11 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(primaryNav.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute("aria-current", "location");
   await expect(page.locator('#help a[href="mailto:founders@antifund.com"]')).toBeVisible();
   await expect(page.locator("#help")).toContainText("Send a deck or product link.");
-  await expect(page.locator("#help")).toContainText("$250K–$50M+");
-  await expect(investors).toContainText("$250K–$50M+");
+  await expect(page.locator("#help")).toContainText("Formation through pre-IPO");
+  await expect(investors).toContainText("Concentrated conviction from formation through growth");
+  await expect(hero).not.toContainText("$250K");
+  await expect(page.locator("#help")).not.toContainText("$250K");
+  await expect(investors).not.toContainText("$250K");
 
   const manifestoLink = primaryNav.getByRole("link", { name: "Manifesto" });
   await expect(manifestoLink).toHaveAttribute("href", "/manifesto");
@@ -377,6 +377,22 @@ test("selected investments expand through a keyboard disclosure", async ({
 
   const portfolio = page.locator("#portfolio");
   await portfolio.scrollIntoViewIfNeeded();
+  const filters = portfolio.locator("[data-portfolio-filters]");
+  await expect(filters).toBeVisible();
+  const allTab = filters.getByRole("button", { name: "All", exact: true });
+  const robotsTab = filters.getByRole("button", { name: "Robots & Physical", exact: true });
+  await expect(allTab).toHaveAttribute("aria-pressed", "true");
+  await robotsTab.click();
+  await expect(robotsTab).toHaveAttribute("aria-pressed", "true");
+  await expect(portfolio.locator("[data-pillar-summary]")).toBeVisible();
+  await expect(portfolio.locator("[data-company]:visible")).toHaveCount(13);
+  await expect(portfolio.getByRole("link", { name: "Anduril", exact: true })).toBeVisible();
+  await expect(
+    portfolio.getByRole("link", { name: "Physical Intelligence", exact: true }),
+  ).toBeVisible();
+  await allTab.click();
+  await expect(allTab).toHaveAttribute("aria-pressed", "true");
+
   const allInvestments = portfolio.locator("[data-portfolio-disclosure]");
   const investmentSummary = allInvestments.locator("summary");
   await expect(portfolio.locator("[data-company]")).toHaveCount(57);
@@ -454,11 +470,6 @@ test("selected investments expand through a keyboard disclosure", async ({
   await expect(ramp).not.toContainText("Series E");
   await expect(ramp.locator('[aria-label="Personal investment"]')).toHaveCount(0);
   await expect(portfolio.locator('[data-company="chronosphere"] [aria-label="Personal investment"]')).toBeVisible();
-  for (const slug of ["archive", "betr", "w", "ketone-iq"]) {
-    await expect(
-      portfolio.locator(`[data-company="${slug}"] [data-affiliation-note]`),
-    ).toContainText("Affiliated");
-  }
 
   const sinceValuesByGroup = await allInvestments
     .locator("[data-portfolio-group]")

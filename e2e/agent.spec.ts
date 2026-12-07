@@ -66,7 +66,6 @@ test("the agent reader displays and copies the public Markdown file", async ({
   await expect(view.getByRole("link", { name: "Human" })).toHaveAttribute("aria-current", "page");
   await view.getByRole("link", { name: "Agent" }).click();
   await expect(page).toHaveURL(/\/agent$/);
-  await expect(page.locator('main[data-surface="machine"]')).toHaveCount(1);
   await expect(view.getByRole("link", { name: "Agent" })).toHaveAttribute("aria-current", "page");
   expect(await page.locator("main pre").textContent()).toBe(markdown);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -88,7 +87,6 @@ test("mobile visitors can switch views and read the profile without JavaScript",
     await page.goto("/");
     const view = page.getByRole("navigation", { name: "Site view" });
     await view.getByRole("link", { name: "Agent" }).click();
-    await expect(page.locator('main[data-surface="machine"]')).toHaveCount(1);
     await expect(page.locator("main pre")).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await view.getByRole("link", { name: "Human" }).click();

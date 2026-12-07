@@ -137,7 +137,10 @@ export default function Team() {
     <section id="team" className="page-section">
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
-          <h2 className="paper-label">Team</h2>
+          <div className="section-rail">
+            <span aria-hidden="true" className="section-index">03</span>
+            <h2 className="paper-label">Team</h2>
+          </div>
 
           <div className="space-y-6 sm:space-y-8">
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] lg:items-start">
@@ -155,23 +158,7 @@ export default function Team() {
                 <figcaption className="mt-2 paper-label sm:mt-3">General Partners</figcaption>
               </figure>
 
-              <div>
-                <dl className="mb-6 grid gap-4 border-y border-line py-4 sm:grid-cols-3">
-                  <div>
-                    <dt className="paper-label">Underwriting</dt>
-                    <dd className="mt-1 font-body text-sm text-ink">Geoff Woo · Steve Han</dd>
-                  </div>
-                  <div>
-                    <dt className="paper-label">Distribution</dt>
-                    <dd className="mt-1 font-body text-sm text-ink">Jake Paul · Logan Paul</dd>
-                  </div>
-                  <div>
-                    <dt className="paper-label">Capital formation</dt>
-                    <dd className="mt-1 font-body text-sm text-ink">Laura Brady</dd>
-                  </div>
-                </dl>
-
-                <div data-team-roster className="border-y border-line">
+              <div data-team-roster className="border-y border-line">
                 {team.map((member) => (
                   <article
                     key={member.name}
@@ -202,7 +189,6 @@ export default function Team() {
                   </article>
                 ))}
                 </div>
-              </div>
             </div>
           </div>
         </div>
