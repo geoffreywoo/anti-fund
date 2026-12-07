@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DesignLoadPlate from "@/components/DesignLoadPlate";
 import { investmentMandate } from "@/content/positioning";
 
 export type Company = {
@@ -9,6 +10,7 @@ export type Company = {
   stage: string;
   partnered: string;
   attributionNote?: string;
+  affiliation?: string;
   ticker?: {
     label: string;
     url: string;
@@ -276,6 +278,7 @@ const softwareCompanies: Company[] = [
     description: "AI-powered creator marketing infrastructure.",
     stage: "Seed / Series A",
     partnered: "2022",
+    affiliation: "Affiliated · Geoff Woo, Chairman",
   },
   {
     name: "Manifest OS",
@@ -351,6 +354,7 @@ const consumerCompanies: Company[] = [
     description: "Sports betting, fantasy, and media.",
     stage: "Incubation",
     partnered: "2021",
+    affiliation: "Affiliated · Jake Paul, Co-founder · Geoff Woo, Director",
   },
   {
     name: "W",
@@ -358,6 +362,7 @@ const consumerCompanies: Company[] = [
     description: "Men's personal care.",
     stage: "Incubation",
     partnered: "2024",
+    affiliation: "Affiliated · Jake Paul, Co-founder · Geoff Woo, Director",
   },
   {
     name: "Sesh",
@@ -372,6 +377,7 @@ const consumerCompanies: Company[] = [
     description: "Ketone-based energy and performance products.",
     stage: "Seed",
     partnered: "2022",
+    affiliation: "Affiliated · Geoff Woo, Chairman",
   },
   {
     name: "SipMargs",
@@ -662,12 +668,19 @@ function sortCompanies(companies: Company[]) {
   });
 }
 
-const allCompanies = [...softwareCompanies, ...consumerCompanies];
+export const allCompanies = [...softwareCompanies, ...consumerCompanies];
+
+const fundCompanies = allCompanies.filter((company) => !company.personal);
+const personalCompanies = allCompanies.filter((company) => company.personal);
 
 export const portfolioStats = {
   total: allCompanies.length,
+  fundTotal: fundCompanies.length,
+  fundAcquired: fundCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
+  ipo: fundCompanies.filter((company) => /\bipo\b/i.test(company.stage)).length,
+  personalTotal: personalCompanies.length,
+  personalAcquired: personalCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
   acquired: allCompanies.filter((company) => /\bexit\b/i.test(company.stage)).length,
-  ipo: allCompanies.filter((company) => /\bipo\b/i.test(company.stage)).length,
 };
 
 const companyByName = new Map(
@@ -712,7 +725,7 @@ function StageLabel({ stage }: { stage: string }) {
   return (
     <span
       data-stage-part={toDataKey(stage)}
-      className={isLiquidityEvent ? "text-green-700" : "text-ink-muted"}
+      className={isLiquidityEvent ? "text-accent-quiet" : "text-ink-muted"}
     >
       {formatStageLabel(stage)}
     </span>
@@ -811,6 +824,14 @@ function CompanyRow({ company }: { company: Company }) {
             {company.attributionNote}
           </p>
         ) : null}
+        {company.affiliation ? (
+          <p
+            data-affiliation-note
+            className="mt-1 font-mono text-[11px] leading-[1.45] text-ink-muted"
+          >
+            {company.affiliation}
+          </p>
+        ) : null}
       </div>
     </div>
   );
@@ -838,6 +859,7 @@ function CompanyGroup({
 export default function Portfolio() {
   return (
     <section id="portfolio" className="page-section">
+      <DesignLoadPlate stats={portfolioStats} />
       <div className="mx-auto max-w-6xl">
         <div className="section-frame">
           <div className="paper-label">Portfolio</div>
@@ -854,7 +876,7 @@ export default function Portfolio() {
                 data-portfolio-summary
                 className="mt-2 font-mono text-xs leading-[1.5] text-ink-muted"
               >
-                {portfolioStats.total} selected investments · {portfolioStats.acquired} acquisitions · {portfolioStats.ipo} IPO
+                {portfolioStats.fundTotal} fund investments · {portfolioStats.fundAcquired} acquisitions · {portfolioStats.ipo} IPO · plus {portfolioStats.personalTotal} personal investments by Geoff Woo ({portfolioStats.personalAcquired} acquired)
               </p>
             </div>
 

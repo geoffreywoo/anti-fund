@@ -10,6 +10,11 @@ export const faqItems = [
       "We want to understand what you see that other people are missing and why you can’t leave it alone. We look for exceptional intelligence, almost unreasonable ambition, and the kind of character that makes us want to be in business with you for a decade.",
   },
   {
+    question: "Why ten billion robots and ten trillion agents?",
+    answer:
+      "It is our underwriting design load, not a forecast—roughly one robot and a thousand agents per person. As intelligence and labor get cheaper, durable value concentrates in the physical chokepoints machines depend on—energy, silicon, actuation, autonomy, and defense—the financial rails agents transact on, and the human trust and attention that decide which companies win.",
+  },
+  {
     question: "What should founders send?",
     answer:
       "Tell us what you’re building, why it matters, and what you see that others don’t. Send a deck or product link to",

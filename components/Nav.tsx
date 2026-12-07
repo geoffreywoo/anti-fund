@@ -67,7 +67,7 @@ export default function Nav() {
           continue;
         }
 
-        const target = section.querySelector<HTMLElement>(".section-frame") ?? section;
+        const target = section.querySelector<HTMLElement>("[data-nav-anchor], .section-frame") ?? section;
         const bounds = target.getBoundingClientRect();
 
         if (bounds.top <= marker) {

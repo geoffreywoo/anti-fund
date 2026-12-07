@@ -6,7 +6,7 @@ export default function Hero() {
     <section id="top" className="hero-section">
       <div className="mx-auto max-w-6xl">
         <div className="hero-frame">
-          <p className="paper-label mb-5">Venture &amp; Growth</p>
+          <p className="paper-label mb-5">Venture &amp; Growth · $250K–$50M+ · Formation to Pre-IPO</p>
           <h1 className="hero-heading">
             <span className="block">Capital is a commodity.</span>{" "}
             <span className="block">Attention is not.</span>

@@ -50,8 +50,21 @@ test("founders and LPs can reach relevant content and contact paths", async ({
     "We back technical founders at formation and category leaders at growth.",
   );
   await expect(page.locator("[data-portfolio-summary]")).toContainText(
-    "57 selected investments · 5 acquisitions · 1 IPO",
+    "55 fund investments · 4 acquisitions · 1 IPO · plus 2 personal investments by Geoff Woo (1 acquired)",
   );
+
+  const plate = page.locator("[data-design-load-plate]");
+  await expect(plate).toBeVisible();
+  await expect(plate).toContainText("Robots");
+  await expect(plate).toContainText("Agents");
+  await expect(plate).toContainText("24");
+  await expect(plate).toContainText("Two of these numbers compound. One never will.");
+  const autonomyLayer = plate.locator('[data-stack-layer="autonomy"]');
+  await autonomyLayer.click();
+  await expect(autonomyLayer).toHaveAttribute("aria-pressed", "true");
+  await expect(plate.locator("[data-stack-inspector]")).toContainText("Autonomy & Defense");
+  await plate.getByRole("button", { name: "Show all 57" }).click();
+  await expect(autonomyLayer).toHaveAttribute("aria-pressed", "false");
   const contactLink = primaryNav.getByRole("link", { name: "Contact", exact: true });
   await contactLink.click();
   await expect(page).toHaveURL(/#contact$/);
@@ -441,6 +454,11 @@ test("selected investments expand through a keyboard disclosure", async ({
   await expect(ramp).not.toContainText("Series E");
   await expect(ramp.locator('[aria-label="Personal investment"]')).toHaveCount(0);
   await expect(portfolio.locator('[data-company="chronosphere"] [aria-label="Personal investment"]')).toBeVisible();
+  for (const slug of ["archive", "betr", "w", "ketone-iq"]) {
+    await expect(
+      portfolio.locator(`[data-company="${slug}"] [data-affiliation-note]`),
+    ).toContainText("Affiliated");
+  }
 
   const sinceValuesByGroup = await allInvestments
     .locator("[data-portfolio-group]")

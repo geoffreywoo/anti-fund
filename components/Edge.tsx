@@ -1,6 +1,11 @@
 import Link from "next/link";
 import Testimonials from "@/components/Testimonials";
-import { attentionDefinition, phoneIntroduction, phoneQuestion } from "@/content/approach";
+import {
+  attentionDefinition,
+  phoneIntroduction,
+  phoneKicker,
+  phoneQuestion,
+} from "@/content/approach";
 import { manifestoHomepageExcerpt } from "@/content/manifesto";
 
 const capabilities = [
@@ -29,6 +34,7 @@ export default function Edge() {
           <h2 className="paper-label">Investment approach</h2>
           <div className="section-body">
             <div>
+              <p className="mb-2 font-mono text-xs text-ink-muted">{phoneKicker}</p>
               <h3 className="axiom-quote" style={{ maxWidth: "30ch" }}>{phoneQuestion}</h3>
               <p className="section-lede">{phoneIntroduction}</p>
               <a
@@ -42,10 +48,17 @@ export default function Edge() {
               {attentionDefinition}
             </p>
             <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-              {capabilities.map((capability) => (
-                <article key={capability.name}>
-                  <h3 className="font-body text-base font-semibold leading-snug text-ink">{capability.name}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{capability.description}</p>
+              {capabilities.map((capability, index) => (
+                <article key={capability.name} className="border-t border-line pt-4">
+                  <span className="font-mono text-[11px] text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-1.5 font-body text-base font-semibold leading-snug text-ink">
+                    {capability.name}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
+                    {capability.description}
+                  </p>
                 </article>
               ))}
             </div>

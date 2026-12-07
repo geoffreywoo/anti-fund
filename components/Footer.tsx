@@ -44,7 +44,7 @@ export default function Footer() {
                   </div>
                 </dl>
                 <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-ink-soft">
-                  Concentrated conviction across formation and growth ($250K–$50M+ checks). Institutional allocators and aligned family offices can reach our capital formation team directly.
+                  Concentrated conviction across formation and growth ($250K–$50M+ checks). We do not publish fund sizes or performance on this site; institutional allocators and aligned family offices can reach our capital formation team directly.
                 </p>
                 <a href="mailto:ir@antifund.com" aria-label="Limited partner correspondence: ir@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   ir@antifund.com
@@ -84,6 +84,18 @@ export default function Footer() {
               className="paper-link font-mono text-xs uppercase tracking-[0.08em]"
             >
               Manifesto
+            </a>
+            <a
+              href="/agent"
+              className="paper-link font-mono text-xs uppercase tracking-[0.08em]"
+            >
+              Agent
+            </a>
+            <a
+              href="/portfolio.json"
+              className="paper-link font-mono text-xs uppercase tracking-[0.08em]"
+            >
+              JSON
             </a>
             <a
               href="/job"

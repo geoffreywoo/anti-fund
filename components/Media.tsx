@@ -26,7 +26,7 @@ function FieldStory({ item }: { item: FieldStoryItem }) {
         />
       </a>
       <div>
-        <p className="paper-label">{item.source}</p>
+        <p className="paper-label">{item.dateline}</p>
         <h3 className="mt-2 font-body text-lg font-medium leading-snug text-ink sm:text-xl">
           <a
             href={item.href}
