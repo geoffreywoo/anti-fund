@@ -45,6 +45,7 @@ export const stackLayers: readonly StackLayer[] = [
       "Melius",
       "Catalyst",
       "Pensive",
+      "Archive",
       "Natural",
       "Ramp",
       "Erebor",
@@ -77,7 +78,6 @@ export const stackLayers: readonly StackLayer[] = [
     summary:
       "Cultural distribution, creator platforms, and consumer brands built on human trust and attention.",
     companyNames: [
-      "Archive",
       "Betr",
       "W",
       "Olipop",
