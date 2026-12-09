@@ -15,7 +15,7 @@ export const horizonMetrics: readonly HorizonMetric[] = [
     display: "10B",
     spoken: "Ten billion",
     label: "Robots",
-    description: "Autonomy, actuation, silicon, and energy.",
+    description: "Autonomy, actuation, and energy.",
   },
   {
     id: "agents",
@@ -23,7 +23,7 @@ export const horizonMetrics: readonly HorizonMetric[] = [
     display: "10T",
     spoken: "Ten trillion",
     label: "Agents",
-    description: "Models, applied agents, and machine financial rails.",
+    description: "Models, silicon, and financial rails.",
   },
   {
     id: "attention",
@@ -31,7 +31,7 @@ export const horizonMetrics: readonly HorizonMetric[] = [
     display: "24h",
     spoken: "Twenty-four hours",
     label: "Human attention",
-    description: "Fixed supply. Intelligence compounds; trust does not.",
+    description: "Fixed supply. Ten trillion bidders.",
     isConstraint: true,
   },
 ];

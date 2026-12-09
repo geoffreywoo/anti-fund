@@ -47,7 +47,7 @@ export default function Footer() {
                   </div>
                 </dl>
                 <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-ink-soft">
-                  Concentrated conviction from formation through growth. Institutional allocators and aligned family offices can reach our capital formation team directly.
+                  The stage changes; the underwriting standard does not. Institutional allocators and aligned family offices can reach our capital formation team directly.
                 </p>
                 <a href="mailto:ir@antifund.com" aria-label="Limited partner correspondence: ir@antifund.com" className="paper-link mt-3 inline-flex min-h-11 items-center text-base">
                   ir@antifund.com

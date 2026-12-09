@@ -44,10 +44,10 @@ function FieldStory({ item }: { item: FieldStoryItem }) {
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="paper-link mt-3 inline-block py-1 font-body text-sm"
-          aria-label={`Watch ${item.title}`}
+          className="paper-link mt-3 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.08em]"
+          aria-label={`Watch the visit: ${item.title}`}
         >
-          Watch the visit <span aria-hidden="true">↗</span>
+          Watch the visit <span aria-hidden="true" className="ml-1.5">↗</span>
         </a>
       </div>
     </article>

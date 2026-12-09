@@ -17,50 +17,50 @@ export type ConversationItem = {
 export const featuredFieldStories: FieldStoryItem[] = [
   {
     source: "Field visit / Anduril",
-    dateline: "Costa Mesa, CA · Field visit",
+    dateline: "Costa Mesa, CA · Autonomous Defense",
     title: "Inside Anduril with Palmer Luckey",
     description:
-      "On the ground in Costa Mesa with Palmer Luckey—examining autonomous defense systems, software-defined manufacturing, and how modern hardware companies scale at speed.",
+      "How Anduril builds autonomous defense systems, runs software-defined manufacturing, and scales hardware at speed.",
     href: "https://www.youtube.com/watch?v=pLgkMr4axwo",
     imageSrc: "/media/anduril-palmer-luckey.jpg",
     alt: "Geoff Woo, Palmer Luckey, and Jake Paul at Anduril.",
   },
   {
     source: "Field visit / General Matter",
-    dateline: "Paducah, KY · Field visit",
+    dateline: "Paducah, KY · Nuclear Fuel",
     title: "Inside General Matter with Jake Paul",
     description:
-      "On site in Paducah, Kentucky, where General Matter is rebuilding domestic uranium enrichment—bringing public visibility to one of America’s most consequential energy chokepoints.",
+      "General Matter is rebuilding domestic uranium enrichment, one of America’s most consequential energy chokepoints. We took the cameras inside.",
     href: "https://www.youtube.com/watch?v=fiIvF-1RqBQ",
     imageSrc: "/media/general-matter-jake-paul-thumbnail.jpg",
     alt: "Official thumbnail for Jake Paul's General Matter visit, showing Jake with a radiation detector.",
   },
   {
     source: "Field visit / Washington, D.C.",
-    dateline: "Washington, D.C. · Field visit",
+    dateline: "Washington, D.C. · Defense & Policy",
     title: "Geoff Woo, Jake & Logan Paul visit the Pentagon",
     description:
-      "In Washington, D.C. at the Pentagon and Treasury—advocating for defense-tech founders, domestic industrial capacity, and faster adoption of frontier American hardware.",
+      "The case we made at the Pentagon and Treasury: back defense-tech founders, rebuild domestic industrial capacity, and adopt frontier American hardware faster.",
     href: "https://www.youtube.com/watch?v=ZTV0Ugo4-Ac",
     imageSrc: "/media/pentagon-geoff-jake-logan.jpg",
     alt: "Geoff Woo, Jake Paul, and Logan Paul in the Pentagon visit video thumbnail.",
   },
   {
     source: "Field visit / El Segundo",
-    dateline: "El Segundo, CA · Field visit",
+    dateline: "El Segundo, CA · Hard Tech",
     title: "Jake Paul & Geoff Woo visit El Segundo",
     description:
-      "Inside the factories and garages of El Segundo’s hard-tech builders—meeting robotics, aerospace, and defense founders building physical systems from scratch.",
+      "Factories and garages where robotics, aerospace, and defense founders are building physical systems from scratch.",
     href: "https://www.youtube.com/watch?v=DhVwnSa31WM&t=4s",
     imageSrc: "/media/el-segundo-jake-geoff.jpg",
     alt: "Jake Paul and Geoff Woo visit hardware startups in El Segundo.",
   },
   {
     source: "Anti Fund / Silicon Valley",
-    dateline: "Silicon Valley, CA · Field visit",
+    dateline: "Silicon Valley, CA · Frontier AI",
     title: "48 hours with Anti Fund",
     description:
-      "Across Silicon Valley with Sam Altman, Sequoia, and Anti Fund founders—showing how our network connects early builders with the leaders shaping AI.",
+      "With Sam Altman, Sequoia, and Anti Fund founders. How early builders reach the people shaping AI.",
     href: "https://www.youtube.com/watch?v=4ND2P-HydlM",
     imageSrc: "/media/48-hours-anti-fund.jpg",
     alt: "Geoff Woo and Logan Paul in Silicon Valley.",

@@ -59,6 +59,7 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(scale).toContainText("Agents");
   await expect(scale).toContainText("24h");
   await expect(scale).toContainText("Human attention");
+  await expect(scale).toContainText("Fixed supply. Ten trillion bidders.");
   await expect(scale).toContainText("Two of these numbers compound. One never will.");
   const contactLink = primaryNav.getByRole("link", { name: "Contact", exact: true });
   await contactLink.click();
@@ -75,7 +76,7 @@ test("founders and LPs can reach relevant content and contact paths", async ({
   await expect(page.locator('#help a[href="mailto:founders@antifund.com"]')).toBeVisible();
   await expect(page.locator("#help")).toContainText("Send a deck or product link.");
   await expect(page.locator("#help")).toContainText("Formation through pre-IPO");
-  await expect(investors).toContainText("Concentrated conviction from formation through growth");
+  await expect(investors).toContainText("The stage changes; the underwriting standard does not.");
   await expect(hero).not.toContainText("$250K");
   await expect(page.locator("#help")).not.toContainText("$250K");
   await expect(investors).not.toContainText("$250K");
@@ -155,7 +156,7 @@ test("homepage leads with investments and keeps supporting content accessible", 
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
   const approach = page.locator("#edge");
   await expect(approach.locator("article")).toHaveCount(3);
-  await expect(approach.getByRole("heading", { name: "Investment approach", level: 2, exact: true })).toBeVisible();
+  await expect(approach.getByRole("heading", { name: "Approach", level: 2, exact: true })).toBeVisible();
   await expect(approach.getByRole("heading", { name: "Who’s the one person you need on the phone right now?", exact: true })).toBeVisible();
   await expect(approach.getByText(
     phoneIntroduction,
@@ -165,7 +166,7 @@ test("homepage leads with investments and keeps supporting content accessible", 
     "href",
     "mailto:founders@antifund.com?subject=One%20person%20I%20need%20on%20the%20phone",
   );
-  await expect(approach).toContainText("Attention is not promotion for its own sake");
+  await expect(approach).toContainText("Attention counts only when it lands something: a hire, a customer, a round.");
   const featuredReference = approach.locator("figure:visible").filter({ hasText: "directly boosted our topline revenue" });
   await expect(featuredReference.locator("figcaption")).toContainText("Eric Glyman");
   await expect(featuredReference.locator("figcaption")).toContainText("Ramp");
@@ -378,7 +379,8 @@ test("selected investments expand through a keyboard disclosure", async ({
   const filters = portfolio.locator("[data-portfolio-filters]");
   await expect(filters).toBeVisible();
   const allTab = filters.getByRole("button", { name: "All", exact: true });
-  const robotsTab = filters.getByRole("button", { name: "Robots & Physical", exact: true });
+  const robotsTab = filters.getByRole("button", { name: "Robots & Autonomy", exact: true });
+  const attentionTab = filters.getByRole("button", { name: "Attention & Brands", exact: true });
   await expect(allTab).toHaveAttribute("aria-pressed", "true");
   await robotsTab.click();
   await expect(robotsTab).toHaveAttribute("aria-pressed", "true");
@@ -388,6 +390,9 @@ test("selected investments expand through a keyboard disclosure", async ({
   await expect(
     portfolio.getByRole("link", { name: "Physical Intelligence", exact: true }),
   ).toBeVisible();
+  await attentionTab.click();
+  await expect(attentionTab).toHaveAttribute("aria-pressed", "true");
+  await expect(portfolio.locator("[data-company]:visible")).toHaveCount(13);
   await allTab.click();
   await expect(allTab).toHaveAttribute("aria-pressed", "true");
 

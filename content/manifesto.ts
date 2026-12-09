@@ -13,5 +13,4 @@ export const manifestoParagraphs = [
 
 export const manifestoMission = manifestoParagraphs[6];
 
-export const manifestoHomepageExcerpt =
-  "When intelligence becomes abundant, scarcity moves to physical chokepoints—compute, robotics, defense, energy, and manufacturing—and to the human trust and attention that decide who wins them.";
+export const manifestoHomepageExcerpt = manifestoParagraphs[0];
