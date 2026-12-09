@@ -155,7 +155,7 @@ export default function Team() {
                     className="aspect-[4/3] h-auto w-full object-cover object-[center_48%]"
                   />
                 </div>
-                <figcaption className="mt-2 paper-label sm:mt-3">General Partners</figcaption>
+                <figcaption className="mt-2 paper-label sm:mt-3">Geoff Woo, Jake Paul &amp; Logan Paul</figcaption>
               </figure>
 
               <div data-team-roster className="border-y border-line">

@@ -2,6 +2,6 @@ export const investmentMandate =
   "We back technical founders at formation and category leaders at growth.";
 
 export const introductionParagraphs = [
-  "AI makes intelligence cheap. Capital is everywhere. We invest for a world of ten billion robots and ten trillion agents—where the durable bottlenecks are physical infrastructure, machine rails, and human trust.",
-  "We back founders who break the status quo and define their era. We show up as operators and get customers, talent, and policymakers in the room.",
+  "AI is making intelligence a commodity too. We invest for a world of ten billion robots and ten trillion agents, where the durable chokepoints are physical infrastructure, financial rails for machines, and human trust.",
+  "We back founders before the market has a name for what they’re building. Then we get customers, talent, and policymakers in the room.",
 ];

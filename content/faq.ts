@@ -12,7 +12,7 @@ export const faqItems = [
   {
     question: "Why ten billion robots and ten trillion agents?",
     answer:
-      "It is the scale we invest toward. As machine intelligence and labor become abundant, durable value concentrates in the physical bottlenecks machines depend on—energy, silicon, actuation, autonomy, and defense—the financial rails agents transact on, and the human trust and attention that decide which companies win.",
+      "It is the scale we invest toward. As machine intelligence and labor become abundant, durable value concentrates in three places: the physical chokepoints machines depend on (energy, silicon, actuation, autonomy, and defense), the financial rails agents transact on, and the human trust and attention that decide which companies win.",
   },
   {
     question: "What should founders send?",
@@ -23,7 +23,7 @@ export const faqItems = [
   {
     question: "What makes Anti Fund different from a traditional venture firm?",
     answer:
-      "We combine technical underwriting with the ability to command attention. Attention is not promotion for its own sake; it is useful when it helps a company recruit exceptional people, earn customer trust, win financing, and earn recognition before consensus catches up.",
+      "Every fund can wire money. We pair technical underwriting with cultural reach: one tells us what is real before the market agrees, the other gets a company heard by the people it needs to hire, sell to, and persuade.",
   },
   {
     question: "How do you work with founders after investing?",
@@ -33,12 +33,12 @@ export const faqItems = [
   {
     question: "How do you invest across stages?",
     answer:
-      "We invest from first check at formation through concentrated growth and pre-IPO rounds. We are comfortable both leading and participating.",
+      "We lead or participate from the first check at formation through concentrated growth and pre-IPO rounds.",
   },
   {
     question: "How can I invest in the fund?",
     answer:
-      "We build long-term relationships with a limited group of aligned LPs. Prospective investors can contact",
+      "We build long-term relationships with a limited group of aligned LPs. Institutional allocators and family offices can contact",
     email: "ir@antifund.com",
   },
 ];

@@ -30,9 +30,17 @@ test("the agent reader displays and copies the public Markdown file", async ({
   expect(rampRecord?.investorScope).toBe("mixed");
   expect(rampRecord?.rounds).toEqual([
     { stage: "Seed", year: 2019, investor: "geoff-woo-personal" },
-    { stage: "Series B", year: 2019, investor: "geoff-woo-personal" },
+    { stage: "Series B", investor: "geoff-woo-personal" },
     { stage: "Series D", investor: "anti-fund" },
   ]);
+  const chronosphereRecord = portfolioData.investments.find(
+    (item: { slug: string }) => item.slug === "chronosphere",
+  );
+  expect(chronosphereRecord?.status).toBe("acquired");
+  expect(chronosphereRecord?.rounds).toEqual([
+    { stage: "Seed", year: 2019, investor: "geoff-woo-personal" },
+  ]);
+  expect(chronosphereRecord?.events).toEqual([{ type: "acquisition" }]);
 
   const robotsRes = await request.get("/robots.txt");
   expect(robotsRes.status()).toBe(200);
@@ -57,6 +65,10 @@ test("the agent reader displays and copies the public Markdown file", async ({
   expect(ramp).toMatch(/Seed \(personal investment\).*Series B \(personal investment\).*Series D/);
   expect(ramp).not.toContain("Series D (personal investment)");
   expect(markdown).toContain("## Firm snapshot");
+  expect(markdown).toContain("24h");
+  expect(markdown).toContain("Fixed supply. Ten trillion bidders.");
+  expect(markdown).toContain("Anti Fund invested in Ramp’s Series D.");
+  expect(markdown).toContain("Technical underwriting");
   expect(markdown).toContain("## Anti Fund Manifesto");
   expect(markdown).toContain("## Field notes & conversations");
   expect(markdown).toContain("Eric Glyman");

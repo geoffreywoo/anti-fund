@@ -8,8 +8,9 @@ export type StackLayer = {
 export const stackLayers: readonly StackLayer[] = [
   {
     id: "physical",
-    label: "Robots & Physical",
-    summary: "Autonomy, embodiment, defense, space, and physical transport.",
+    label: "Robots & Autonomy",
+    summary:
+      "Embodiment, actuation, defense, space, brain-computer interfaces, and physical transport.",
     companyNames: [
       "Anduril",
       "Saronic",
@@ -62,7 +63,8 @@ export const stackLayers: readonly StackLayer[] = [
   {
     id: "infrastructure",
     label: "Silicon & Power",
-    summary: "Inference silicon, AI compute, nuclear fuel, and commercial fusion.",
+    summary:
+      "Inference silicon, electronics testing, cloud and orbital compute, nuclear fuel, and commercial fusion.",
     companyNames: [
       "Etched",
       "Modal",
@@ -74,7 +76,7 @@ export const stackLayers: readonly StackLayer[] = [
   },
   {
     id: "human",
-    label: "Human & Consumer",
+    label: "Attention & Brands",
     summary:
       "Cultural distribution, creator platforms, and consumer brands built on human trust and attention.",
     companyNames: [

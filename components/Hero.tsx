@@ -22,7 +22,7 @@ export default function Hero() {
               href="mailto:founders@antifund.com?subject=Building%20with%20Anti%20Fund"
               className="paper-link inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.08em]"
             >
-              Tell us what you&rsquo;re building <span aria-hidden="true" className="ml-1.5">→</span>
+              Show us what you&rsquo;re building <span aria-hidden="true" className="ml-1.5">→</span>
             </a>
             <Link
               href="/manifesto"

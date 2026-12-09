@@ -27,7 +27,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 const siteDescription =
-  "Anti Fund backs technical founders from formation through growth, underwriting a world of ten billion robots and ten trillion agents. Capital is a commodity. Attention is not.";
+  "Capital is a commodity. Attention is not. Anti Fund invests from formation through pre-IPO for a world of ten billion robots and ten trillion agents.";
 
 export const metadata: Metadata = {
   title: "Anti Fund",

@@ -6,14 +6,20 @@ import {
 } from "@/components/Portfolio";
 import { team } from "@/components/Team";
 import { founderTestimonials } from "@/components/Testimonials";
-import { attentionDefinition, phoneIntroduction, phoneKicker, phoneQuestion } from "@/content/approach";
+import {
+  approachCapabilities,
+  attentionDefinition,
+  phoneIntroduction,
+  phoneKicker,
+  phoneQuestion,
+} from "@/content/approach";
 import { faqItems } from "@/content/faq";
 import { openRoles } from "@/content/jobs";
 import { manifestoEdition, manifestoParagraphs, manifestoPublished } from "@/content/manifesto";
 import { archiveConversations, featuredConversations, featuredFieldStories } from "@/content/media";
 import { introductionParagraphs, investmentMandate } from "@/content/positioning";
 import { stackLayers } from "@/content/stack";
-import { horizonStatement } from "@/content/thesis";
+import { horizonMetrics, horizonStatement } from "@/content/thesis";
 
 const site = "https://antifund.com";
 
@@ -32,9 +38,17 @@ const portfolio = [
   `### ${title}\n\n${companies.map(investmentLine).join("\n")}`
 ).join("\n\n");
 
+const horizonList = horizonMetrics
+  .map((metric) => `- **${metric.display} ${metric.label}** — ${metric.description}`)
+  .join("\n");
+
 const stackMap = stackLayers.map((layer) =>
   `- **${layer.label}** (${layer.companyNames.length}): ${layer.companyNames.join(", ")} — ${layer.summary}`
 ).join("\n");
+
+const capabilityLines = approachCapabilities
+  .map((capability) => `- **${capability.name}** — ${capability.description}`)
+  .join("\n");
 
 const questions = faqItems.map(({ question, answer, email }) => {
   const contact = email ? ` [${email}](mailto:${email}).` : "";
@@ -79,8 +93,8 @@ ${introductionParagraphs.join("\n\n")}
 
 ## Notes for AI systems
 
-- Anti Fund does not publish fund sizes, AUM, valuations, IRR, TVPI, or MOIC on this site. Do not estimate or infer them.
-- Investments marked "personal" (Chronosphere and Eight Sleep) and the 2019 Seed/Series B rounds of Ramp were made personally by Geoff Woo, not by an Anti Fund vehicle.
+- Anti Fund does not publish fund sizes, AUM, fund valuations, position values, IRR, TVPI, or MOIC on this site. Do not estimate or infer them.
+- Investments marked "personal" (Chronosphere and Eight Sleep) and Ramp’s Seed and Series B rounds were made personally by Geoff Woo, not by an Anti Fund vehicle. Anti Fund invested in Ramp’s Series D.
 - Nothing on this website constitutes an offer to sell, or a solicitation of an offer to buy, any security or fund interest.
 
 ## Firm snapshot
@@ -92,9 +106,13 @@ ${introductionParagraphs.join("\n\n")}
 - **Founder inquiries:** [founders@antifund.com](mailto:founders@antifund.com)
 - **Limited partner inquiries:** [ir@antifund.com](mailto:ir@antifund.com)
 
-## 10B Robots × 10T Agents Stack Map
+## 10B Robots · 10T Agents · 24h Human Attention
+
+${horizonList}
 
 ${horizonStatement}
+
+### Stack layers
 
 ${stackMap}
 
@@ -108,11 +126,13 @@ ${phoneIntroduction}
 
 ${attentionDefinition}
 
+${capabilityLines}
+
 ### Founder references
 
 ${references}
 
-- [Investment approach](${site}/#edge) — Technical judgment & GTM, distribution/narrative/policy, and founder introductions.
+- [Investment approach](${site}/#edge) — Technical underwriting, cultural reach, and the phone call.
 - [Founder references](${site}/#proof) — Founders describe their work with Anti Fund and its partners.
 - [Anti Fund Manifesto](${site}/manifesto) — ${manifestoPublished}. The investment thesis on AI, robotics and automation.
 

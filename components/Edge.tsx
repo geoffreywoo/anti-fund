@@ -1,30 +1,17 @@
 import Link from "next/link";
 import Testimonials from "@/components/Testimonials";
 import {
+  approachCapabilities,
   attentionDefinition,
   phoneIntroduction,
   phoneKicker,
   phoneQuestion,
 } from "@/content/approach";
-import { manifestoHomepageExcerpt } from "@/content/manifesto";
-
-const capabilities = [
-  {
-    name: "Technical judgment & GTM",
-    description:
-      "Direct product and market calls from operators who have built and sold companies—pushing early teams toward market-validated technical verticals before noise.",
-  },
-  {
-    name: "Distribution, narrative & policy",
-    description:
-      "We pair technical underwriting with cultural reach—putting founders in front of enterprise buyers, senior engineers, media, and policymakers in Washington.",
-  },
-  {
-    name: "The phone call",
-    description:
-      "From closing flagship customers and recruiting executives to bringing strategic co-investors onto the cap table, we stay close at consequential forks.",
-  },
-];
+import {
+  manifestoEdition,
+  manifestoHomepageExcerpt,
+  manifestoPublished,
+} from "@/content/manifesto";
 
 export default function Edge() {
   return (
@@ -33,7 +20,7 @@ export default function Edge() {
         <div className="section-frame">
           <div className="section-rail">
             <span aria-hidden="true" className="section-index">02</span>
-            <h2 className="paper-label">Investment approach</h2>
+            <h2 className="paper-label">Approach</h2>
           </div>
           <div className="section-body">
             <div>
@@ -51,7 +38,7 @@ export default function Edge() {
               {attentionDefinition}
             </p>
             <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-              {capabilities.map((capability, index) => (
+              {approachCapabilities.map((capability, index) => (
                 <article key={capability.name} className="border-t border-line pt-4">
                   <span className="font-mono text-[11px] text-accent">
                     {String(index + 1).padStart(2, "0")}
@@ -68,11 +55,19 @@ export default function Edge() {
             <Testimonials />
             <div id="thesis" className="border-t border-line pt-5">
               <div id="manifesto" className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                <p data-home-manifesto-excerpt className="max-w-[58ch] text-base leading-[1.65] text-ink-soft">
-                  {manifestoHomepageExcerpt}
-                </p>
-                <Link href="/manifesto" className="paper-link inline-flex min-h-11 w-fit shrink-0 items-center font-mono text-xs">
-                  Read the manifesto
+                <div>
+                  <p className="paper-label mb-2">
+                    Manifesto {manifestoEdition} · {manifestoPublished}
+                  </p>
+                  <p data-home-manifesto-excerpt className="max-w-[58ch] text-base leading-[1.65] text-ink-soft">
+                    {manifestoHomepageExcerpt}
+                  </p>
+                </div>
+                <Link
+                  href="/manifesto"
+                  className="paper-link inline-flex min-h-11 w-fit shrink-0 items-center font-mono text-xs uppercase tracking-[0.08em]"
+                >
+                  Read the manifesto <span aria-hidden="true" className="ml-1.5">→</span>
                 </Link>
               </div>
             </div>
