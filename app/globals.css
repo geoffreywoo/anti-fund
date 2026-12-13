@@ -165,9 +165,35 @@
   .hero-frame { padding-block: 24px; }
 }
 
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+.hero-trail {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  color: var(--color-accent);
+  opacity: 0.7;
+  mask-image: linear-gradient(transparent 4rem, black 8rem, black calc(100% - 4rem), transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
   .hero-section {
     position: relative;
+    --hero-grid: 40px;
+  }
+
+  .hero-section > .mx-auto {
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-trail { display: block; }
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .hero-section {
+    --hero-grid: 56px;
   }
 
   .hero-section::before {
@@ -178,14 +204,24 @@
     background-image:
       linear-gradient(to right, rgba(17, 18, 17, 0.032) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(17, 18, 17, 0.032) 1px, transparent 1px);
-    background-size: 56px 56px;
+    background-size: var(--hero-grid) var(--hero-grid);
     background-position: top center;
     -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 24%, #000 45%, transparent 100%);
     mask-image: radial-gradient(ellipse 88% 85% at 50% 24%, #000 45%, transparent 100%);
   }
 
-  .hero-section > .mx-auto {
-    position: relative;
+  .hero-trail {
+    /* Quiet the text column and the longer first line of the headline. */
+    --rail: max(var(--page-gutter), 50% - 33rem);
+    opacity: 0.84;
+    mask-image:
+      linear-gradient(to right, black calc(var(--rail) - 5rem),
+        #0003 var(--rail), #0003 calc(var(--rail) + 38rem),
+        black calc(var(--rail) + 45rem)),
+      radial-gradient(ellipse min(25vw, 23rem) 7rem at calc(var(--rail) + min(48vw, 43rem)) 13rem,
+        #0004 53%, black),
+      linear-gradient(transparent 4rem, black 8rem, black calc(100% - 4rem), transparent);
+    mask-composite: intersect;
   }
 }
 
