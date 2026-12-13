@@ -1,10 +1,12 @@
 import Link from "next/link";
+import HeroTrail from "@/components/HeroTrail";
 import { introductionParagraphs } from "@/content/positioning";
 import { horizonMetrics, horizonStatement } from "@/content/thesis";
 
 export default function Hero() {
   return (
     <section id="top" className="hero-section">
+      <HeroTrail />
       <div className="mx-auto max-w-6xl">
         <div className="hero-frame">
           <p className="paper-label mb-5">Venture &amp; Growth</p>
