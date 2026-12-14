@@ -3,31 +3,31 @@ export type Capability = {
   description: string;
 };
 
-export const phoneKicker = "An agent can find the number. It can’t make them pick up.";
+export const phoneKicker = "An agent can find the number. People pick up for people they trust.";
 
 export const phoneQuestion = "Who’s the one person you need on the phone right now?";
 
 export const phoneIntroduction =
-  "It’s one of the first questions we ask when we invest. Maybe it’s a leader in government or enterprise. Maybe it’s a cultural icon, a strategic partner, or the one person nobody else can reach. Give us a name. We’ll make the call.";
+  "It’s one of the first questions we ask when we invest. Maybe it’s the buyer who can take your pilot from one factory to a hundred. The engineer you’d build a team around. Or the government stakeholder shaping the rules for your industry. We’ll call and tell them why we backed you.";
 
 export const attentionDefinition =
-  "When ten trillion agents flood every channel with synthetic output, verified human trust becomes the scarcest filter on earth. Attention counts only when it lands something: a hire, a customer, a round.";
+  "We know how to reach millions. Sometimes you need to reach one person.";
 
 export const approachCapabilities: readonly Capability[] = [
   {
     name: "Technical underwriting",
     description:
-      "We do the work ourselves: the architecture, the unit economics, the customer references. Then we say what we think, plainly, and commit before the round is obvious.",
+      "We study the architecture, test the unit economics, and talk to customers ourselves. We don’t wait for someone else to write the first check.",
   },
   {
     name: "Cultural reach",
     description:
-      "Reach that cannot be bought or hired. We put founders in front of enterprise buyers, senior engineers, the press, and policymakers in Washington.",
+      "We took cameras inside Anduril and General Matter so future hires, customers, and policymakers could see what those teams are building.",
   },
   {
     name: "The phone call",
     description:
-      "One call can close a flagship customer, land an executive, or bring the right co-investor onto the cap table. We make it.",
+      "When your first big customer asks if you’ll be around in five years, put us on the phone. We’ll tell them why we’re betting on you for ten.",
   },
 ];
 
