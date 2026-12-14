@@ -5,7 +5,7 @@ import {
   manifestoParagraphs,
   manifestoPublished,
 } from "../content/manifesto";
-import { phoneIntroduction } from "../content/approach";
+import { attentionDefinition, pensiveReference, phoneIntroduction } from "../content/approach";
 import { introductionParagraphs } from "../content/positioning";
 
 test("founders and LPs can reach relevant content and contact paths", async ({
@@ -166,7 +166,10 @@ test("homepage leads with investments and keeps supporting content accessible", 
     "href",
     "mailto:founders@antifund.com?subject=One%20person%20I%20need%20on%20the%20phone",
   );
-  await expect(approach).toContainText("Attention counts only when it lands something: a hire, a customer, a round.");
+  await expect(approach.getByText(attentionDefinition, { exact: true })).toBeVisible();
+  const phoneCard = approach.locator("article").filter({ hasText: "The phone call" });
+  await expect(phoneCard).toContainText("your first big customer");
+  await expect(approach.getByText(pensiveReference.quote, { exact: false })).toBeHidden();
   const featuredReference = approach.locator("figure:visible").filter({ hasText: "directly boosted our topline revenue" });
   await expect(featuredReference.locator("figcaption")).toContainText("Eric Glyman");
   await expect(featuredReference.locator("figcaption")).toContainText("Ramp");
@@ -543,6 +546,7 @@ test("team biographies and selected founder references remain available", async 
   await page.keyboard.press("Enter");
   await expect(references).toHaveAttribute("open", "");
   await expect(references.getByRole("link", { name: "Yoon Yang" })).toBeVisible();
+  await expect(references.getByText(pensiveReference.quote, { exact: false })).toBeVisible();
   await expect(references.getByRole("link", { name: "Rob Skillington" })).toBeVisible();
   await expect(proof).toContainText("Anti Fund was our first investor");
   await expect(proof.locator("blockquote:visible")).toHaveCount(4);
